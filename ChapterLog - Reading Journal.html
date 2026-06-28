@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChapterLog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ========================
+   ChapterLog — BookTok Cozy
+   ======================== */
+:root{
+  --bg:#FDF8F3;
+  --cream:#FFF9F4;
+  --linen:#F5EDE0;
+  --sand:#EAD9C4;
+  --border:#E2D4C0;
+  --border2:#D4C2A8;
+  --text:#2C1F14;
+  --text2:#5C4033;
+  --textm:#9C7B65;
+  --texts:#C4A88A;
+  --rose:#E8A4B0;
+  --rose2:#F2C4CE;
+  --rosesf:#FDF0F3;
+  --lila:#B8A0D4;
+  --lila2:#D0BEE8;
+  --lilasf:#F5F0FC;
+  --sage:#8BAF8A;
+  --sage2:#AECAAD;
+  --sagesf:#EEF6EE;
+  --peach:#E8B89A;
+  --peachsf:#FDF3EE;
+  --blue:#8AAEC8;
+  --bluesf:#EEF4F9;
+  --gold:#C8923A;
+  --goldsf:#FDF3E3;
+  --shelf:#C8A87A;
+  --shelf-dark:#A8845A;
+  --shelf-shadow:#8B6840;
+  /* accent = theme accent color */
+  --acc:var(--lila);--acc2:var(--lila2);--accsf:var(--lilasf);
+  --r:10px;--rlg:18px;--rxl:26px;
+  --sh1:0 2px 12px rgba(44,31,20,.07),0 1px 4px rgba(44,31,20,.05);
+  --sh2:0 6px 28px rgba(44,31,20,.11),0 2px 8px rgba(44,31,20,.07);
+  --sh3:0 12px 48px rgba(44,31,20,.15);
+  --t:200ms ease;
+  --fh:'Playfair Display',Georgia,serif;
+  --fb:'Lato',system-ui,sans-serif;
+  --fs:'Dancing Script',cursive;
+}
+
+/* ── THEMES ── */
+/* Each theme sets: --acc (accent), --acc2 (light accent), --accsf (accent surface),
+   --hero-from/--hero-to (hero gradient), --hero-text, --hero-sub, --hero-bar */
+:root{--hero-from:#EDE5F5;--hero-to:#E5EEF8;--hero-text:#2C1F14;--hero-sub:#7A6080;--hero-bar:#B8A0D4}
+[data-theme="purple"]{
+  --acc:#8B6DB8;--acc2:#C4A8E0;--accsf:#F0EAFA;
+  --hero-from:#EDE5F5;--hero-to:#F5EDF9;--hero-text:#2C1F14;--hero-sub:#7A6080;--hero-bar:#8B6DB8;
+  --lila:#8B6DB8;--lila2:#C4A8E0;--lilasf:#F0EAFA}
+[data-theme="brown"]{
+  --bg:#FAF3E8;--cream:#FFF8F0;--linen:#F0E4D0;--sand:#DED0B8;--border:#D8C8B0;--border2:#C8B898;
+  --acc:#9A7040;--acc2:#C8A06A;--accsf:#FDF3E3;
+  --hero-from:#F5E8D0;--hero-to:#EDD8B8;--hero-text:#2C1F14;--hero-sub:#7A5A3A;--hero-bar:#9A7040;
+  --lila:#9A7040;--lila2:#C8A06A;--lilasf:#FDF3E3}
+[data-theme="rosegold"]{
+  --acc:#C06070;--acc2:#E0A0B0;--accsf:#FDF0F3;
+  --hero-from:#F8E8EC;--hero-to:#F5DDE4;--hero-text:#2C1F14;--hero-sub:#80505A;--hero-bar:#C06070;
+  --lila:#C06070;--lila2:#E0A0B0;--lilasf:#FDF0F3}
+[data-theme="sage"]{
+  --acc:#4A8050;--acc2:#80B08A;--accsf:#EAF3EC;
+  --hero-from:#E5F0E8;--hero-to:#D8EBD8;--hero-text:#1A2C1A;--hero-sub:#405A42;--hero-bar:#4A8050;
+  --lila:#4A8050;--lila2:#80B08A;--lilasf:#EAF3EC}
+[data-theme="blush"]{
+  --acc:#C4608A;--acc2:#E09AB8;--accsf:#FDF0F5;
+  --bg:#FEF8FA;--cream:#FFF4F7;--linen:#F8E8EE;--border:#EED4DC;--border2:#E4BECA;
+  --hero-from:#FDE8F0;--hero-to:#F8D8E8;--hero-text:#2C1420;--hero-sub:#804060;--hero-bar:#C4608A;
+  --lila:#C4608A;--lila2:#E09AB8;--lilasf:#FDF0F5}
+[data-theme="midnight"]{
+  --bg:#14101E;--cream:#1C1828;--linen:#242034;--sand:#342E48;--border:#342E48;--border2:#443860;
+  --text:#E8E0F4;--text2:#C0B4E0;--textm:#8070A8;--texts:#5A4A80;
+  --acc:#9058D8;--acc2:#B888F0;--accsf:#221838;
+  --hero-from:#1E1830;--hero-to:#281C3C;--hero-text:#E8E0F4;--hero-sub:#9080C0;--hero-bar:#9058D8;
+  --lila:#9058D8;--lila2:#B888F0;--lilasf:#221838}
+[data-theme="darkacademia"]{
+  --bg:#1A1610;--cream:#221E14;--linen:#2C2618;--sand:#3C3220;--border:#4A3E28;--border2:#5A4E38;
+  --text:#E8DEC8;--text2:#C8B898;--textm:#887858;--texts:#5A4838;
+  --acc:#C8923A;--acc2:#E0B06A;--accsf:#2E2010;
+  --hero-from:#2A2010;--hero-to:#342818;--hero-text:#E8DEC8;--hero-sub:#9A7848;--hero-bar:#C8923A;
+  --lila:#C8923A;--lila2:#E0B06A;--lilasf:#2E2010}
+/* DARK MODE — applies on top of any theme */
+body.dark-mode{
+  --bg:#0E0C14;--cream:#161220;--linen:#1E1A2C;--sand:#2C2840;--border:#2C2840;--border2:#3C3458;
+  --text:#F0EAF8;--text2:#C8BEE0;--textm:#7868A0;--texts:#4A3E70;
+  --sh1:0 2px 12px rgba(0,0,0,.3),0 1px 4px rgba(0,0,0,.2);
+  --sh2:0 6px 28px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--linen)}::-webkit-scrollbar-thumb{background:var(--sand);border-radius:3px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;height:56px;gap:0}
+.nav-brand{font-family:var(--fs);font-size:22px;color:var(--text);margin-right:28px;cursor:pointer;flex-shrink:0;letter-spacing:.01em}
+.nav-brand em{color:var(--lila);font-style:normal}
+.nav-links{display:flex;gap:2px;flex:1}
+.nl{background:none;border:none;cursor:pointer;font-family:var(--fb);font-size:12.5px;font-weight:600;color:var(--textm);padding:6px 13px;border-radius:7px;transition:all var(--t);letter-spacing:.01em;white-space:nowrap}
+.nl:hover{color:var(--text2);background:var(--linen)}
+.nl.on{color:var(--acc);background:var(--accsf)}
+
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.theme-switcher{display:flex;align-items:center;gap:5px;padding:0 4px}
+.theme-dot{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .15s,border-color .15s;flex-shrink:0}
+.theme-dot:hover{transform:scale(1.25)}
+.theme-dot.active{border-color:var(--text);transform:scale(1.15)}
+/* GUIDE */
+.guide-item{display:flex;gap:14px;align-items:flex-start}
+.guide-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.guide-label{font-family:var(--fh);font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;font-style:italic}
+.guide-desc{font-size:13px;color:var(--text2);line-height:1.6}
+/* GUIDE TABS */
+.guide-tab-btn{background:none;border:1.5px solid var(--border);border-radius:20px;padding:5px 14px;font-family:var(--fb);font-size:12px;font-weight:700;color:var(--textm);cursor:pointer;transition:all var(--t)}
+.guide-tab-btn:hover{border-color:var(--acc2);color:var(--acc)}
+.guide-tab-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.modal-ov{position:fixed;inset:0;background:rgba(44,31,20,.5);z-index:400;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-ov.on{display:flex}
+.modal{background:var(--cream);border-radius:var(--rxl);box-shadow:var(--sh3);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:mIn .22s ease both}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 0}
+.modal-title{font-family:var(--fh);font-size:19px;font-weight:700;font-style:italic;color:var(--text)}
+.modal-body{padding:20px 24px}
+.modal-foot{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+.nav-add{background:var(--acc);color:#fff;border:none;cursor:pointer;font-family:var(--fb);font-size:12.5px;font-weight:700;padding:8px 18px;border-radius:var(--r);transition:all var(--t);letter-spacing:.01em;flex-shrink:0}
+.nav-add:hover{opacity:.88}
+
+/* PAGE */
+.pg{display:none;animation:fadeUp .24s ease both}
+.pg.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 32px 80px}
+
+/* HEADINGS */
+.ph{font-family:var(--fh);font-size:26px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:4px}
+.ps{font-size:13px;color:var(--textm);margin-bottom:32px}
+
+/* CARDS */
+.card{background:var(--cream);border:1px solid var(--border);border-radius:var(--rlg);box-shadow:var(--sh1)}
+.cp{padding:24px 26px}
+.ct{font-family:var(--fh);font-size:16px;font-weight:600;font-style:italic;color:var(--text);margin-bottom:14px}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:5px;font-family:var(--fb);font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:var(--r);cursor:pointer;border:none;transition:all var(--t);letter-spacing:.01em}
+.btn-p{background:var(--acc);color:#fff}.btn-p:hover{opacity:.88}
+.btn-o{background:none;border:1.5px solid var(--border2);color:var(--text2)}.btn-o:hover{background:var(--linen)}
+.btn-g{background:none;border:none;color:var(--textm)}.btn-g:hover{color:var(--text2)}
+.btn-d{background:var(--rosesf);color:#C05070;border:none}.btn-d:hover{background:#FADDDE}
+.btn-sm{padding:5px 11px;font-size:11.5px}
+
+/* INPUTS */
+input,select,textarea{font-family:var(--fb);font-size:13.5px;background:var(--bg);color:var(--text);border:1.5px solid var(--border);border-radius:var(--r);padding:9px 12px;width:100%;outline:none;transition:border-color var(--t)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(184,160,212,.12)}
+label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--textm);margin-bottom:5px}
+.fg{margin-bottom:15px}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* PILLS */
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.02em;white-space:nowrap}
+.pill-r{background:var(--sagesf);color:#4A7A48}
+.pill-f{background:var(--sagesf);color:#4A7A48}
+.pill-w{background:var(--lilasf);color:#7A5AAA}
+.pill-pu{background:var(--bluesf);color:#4A6A8A}
+.pill-re{background:var(--linen);color:var(--textm)}
+.pill-p{background:var(--bluesf);color:#4A6A8A}
+.pill-d{background:var(--lilasf);color:#7A5AAA}
+
+/* STATS ROW */
+.srow{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.sblock{flex:1;min-width:110px;background:var(--cream);border:1px solid var(--border);border-radius:var(--rlg);padding:18px 20px;box-shadow:var(--sh1);transition:box-shadow var(--t)}
+.sblock:hover{box-shadow:var(--sh2)}
+.snum{font-family:var(--fh);font-size:28px;font-weight:700;color:var(--text);line-height:1;margin-bottom:3px}
+.slbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--textm)}
+.sblock.ac{background:var(--accsf);border-color:var(--acc2)}.sblock.ac .snum{color:var(--acc)}
+
+/* ══ BOOKCASE ══ */
+.bookcase-wrap{margin-bottom:36px}
+.bookcase-label{font-family:var(--fh);font-size:17px;font-weight:600;font-style:italic;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.bookcase-frame{display:flex;background:#6B4226;border-radius:10px 10px 14px 14px;box-shadow:0 8px 32px rgba(61,30,10,.22),0 2px 8px rgba(61,30,10,.14);overflow:hidden}
+
+
+/* TOAST */
+.toastwrap{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--text);color:#fff;padding:11px 18px;border-radius:var(--r);font-size:13px;font-weight:500;animation:tIn .2s ease both;box-shadow:var(--sh2)}
+@keyframes tIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+
+/* DRAWER */
+.dov{position:fixed;inset:0;background:rgba(44,31,20,.45);z-index:300;display:none;backdrop-filter:blur(4px)}
+.dov.on{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:460px;max-width:95vw;background:var(--cream);z-index:301;overflow-y:auto;box-shadow:-8px 0 48px rgba(44,31,20,.15);animation:dIn .28s ease both}
+@keyframes dIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-in{padding:32px 28px 56px}
+.dclose{position:absolute;top:14px;right:14px;background:var(--linen);border:none;cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--textm);transition:all var(--t)}
+.dclose:hover{background:var(--sand);color:var(--text)}
+.d-cover{width:96px;height:136px;border-radius:8px;overflow:hidden;background:var(--linen);display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:3px 5px 18px rgba(44,31,20,.18);margin-bottom:16px}
+.d-cover img{width:100%;height:100%;object-fit:cover}
+.d-title{font-family:var(--fh);font-size:20px;font-weight:700;font-style:italic;color:var(--text);line-height:1.2;margin-bottom:4px}
+.d-author{font-size:13px;color:var(--textm);margin-bottom:12px}
+.d-sec{margin-top:18px}
+.d-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--texts);margin-bottom:6px}
+.d-txt{font-size:14px;color:var(--text2);line-height:1.7}
+.bq{border-left:2.5px solid var(--lila);padding:8px 14px;background:var(--lilasf);border-radius:0 var(--r) var(--r) 0;font-size:14px;font-style:italic;color:var(--text2);line-height:1.7}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.ml{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--textm)}
+.mv{font-size:13px;color:var(--text2);font-weight:600}
+.prog{height:5px;background:var(--linen);border-radius:3px;overflow:hidden;margin:8px 0 3px}
+.progf{height:100%;background:var(--lila);border-radius:3px;transition:width .6s ease}
+
+/* =====================
+   P1: HOME / BOOKSHELF
+   ===================== */
+.home-hero{background:linear-gradient(135deg,var(--hero-from) 0%,var(--hero-to) 100%);border:1px solid var(--border);border-radius:var(--rxl);padding:36px 40px;margin-bottom:32px;position:relative;overflow:hidden}
+.home-hero::before{content:'✦';position:absolute;right:32px;top:50%;transform:translateY(-50%);font-size:100px;opacity:.05;font-family:var(--fh);color:var(--lila)}
+.h-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin-bottom:8px}
+.h-title{font-family:var(--fh);font-size:28px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:6px;line-height:1.2}
+.h-sub{font-size:14px;color:var(--textm);max-width:500px;line-height:1.6}
+.h-goal-row{display:flex;justify-content:space-between;font-size:12px;color:var(--textm);margin:18px 0 5px}
+.h-gbar{height:6px;background:rgba(128,100,180,.15);border-radius:3px;max-width:380px;overflow:hidden}
+.h-gfill{height:100%;background:var(--hero-bar);border-radius:3px;transition:width .8s ease}
+
+/* BOOKSHELF */
+.shelf-section{margin-bottom:44px}
+.shelf-section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.shelf-filter-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.sft{background:none;border:1.5px solid var(--border);border-radius:20px;padding:4px 13px;font-size:12px;font-weight:700;color:var(--textm);cursor:pointer;transition:all var(--t)}
+.sft:hover{border-color:var(--lila2);color:var(--lila)}
+.sft.on{background:var(--lila);border-color:var(--lila);color:#fff}
+
+/* ── BEAUTIFUL BOOKCASE ── */
+.bookcase-wrap{margin-bottom:32px}
+.bookcase-label{font-family:var(--fh);font-size:15px;font-weight:700;font-style:italic;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bookcase-frame{
+  background:linear-gradient(180deg,#FBF5EA 0%,#F5EBD8 60%,#EEE0C8 100%);
+  border-radius:18px;
+  padding:14px 14px 6px;
+  position:relative;
+  box-shadow:0 6px 32px rgba(100,70,30,.16),0 2px 8px rgba(100,70,30,.09),inset 0 1px 0 rgba(255,255,255,.7);
+  border:1.5px solid #D8C8A8;
+  overflow:hidden;
+}
+/* top wood beam */
+.bookcase-frame::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:10px;
+  background:linear-gradient(180deg,#D4A870 0%,#B8905A 50%,#A07840 100%);
+  border-radius:17px 17px 0 0;
+}
+/* side walls */
+.bookcase-left-wall,.bookcase-right-wall{
+  position:absolute;top:0;bottom:0;width:14px;
+  background:linear-gradient(90deg,#9A7040,#C49A6A,#B88050);
+}
+.bookcase-left-wall{left:0;box-shadow:inset -3px 0 6px rgba(0,0,0,.12)}
+.bookcase-right-wall{right:0;box-shadow:inset 3px 0 6px rgba(0,0,0,.12)}
+.bookcase-shelves{padding:6px 16px 0}
+
+/* one shelf plank */
+.shelf-plank{position:relative}
+.shelf-surface{
+  display:flex;align-items:flex-end;
+  min-height:160px;padding:10px 6px 0;
+  gap:3px;position:relative;
+  background:linear-gradient(180deg,rgba(255,252,245,.0) 0%,rgba(210,175,125,.05) 100%);
+}
+/* the actual wooden plank board */
+.shelf-board{
+  height:18px;
+  background:linear-gradient(180deg,#D4AA72 0%,#B08848 50%,#906838 100%);
+  border-radius:2px;
+  box-shadow:0 6px 14px rgba(60,30,10,.26),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.12);
+  position:relative;margin:0 -2px;
+}
+.shelf-board::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:rgba(255,255,255,.22);border-radius:2px 2px 0 0;
+}
+.shelf-gap{height:8px}
+
+/* BOOK SPINE */
+.bspine{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  cursor:pointer;border-radius:3px 4px 4px 3px;
+  position:relative;flex-shrink:0;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,filter .2s ease;
+  overflow:hidden;
+}
+.bspine::before{content:'';position:absolute;left:0;top:0;width:7px;height:100%;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.04));border-radius:3px 0 0 3px;pointer-events:none}
+.bspine::after{content:'';position:absolute;right:0;top:0;width:3px;height:100%;background:rgba(255,255,255,.1);pointer-events:none}
+.bspine:hover{transform:translateY(-14px) scale(1.04) !important;box-shadow:4px 0 22px rgba(0,0,0,.28),inset 1px 0 0 rgba(255,255,255,.35) !important;filter:brightness(1.08) saturate(1.1);z-index:20}
+.bspine-title{
+  writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+  font-family:var(--fb);font-size:10.5px;font-weight:700;
+  color:rgba(255,255,255,.93);letter-spacing:.03em;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;
+  padding:6px 0;text-shadow:0 1px 3px rgba(0,0,0,.35);line-height:1.2;
+  white-space:nowrap;text-overflow:ellipsis;max-height:80%;
+}
+.bspine-auth{
+  writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+  font-size:8.5px;color:rgba(255,255,255,.6);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:2px 0;text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+
+/* HOME BOTTOM GRID */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+
+/* BOOK FINDER */
+.finder-select-wrap{position:relative;margin-bottom:16px}
+.finder-result{background:var(--bg);border:1px solid var(--border);border-radius:var(--rlg);padding:20px;margin-top:0}
+.fr-header{display:flex;gap:16px;margin-bottom:16px}
+.fr-cover{width:76px;height:108px;border-radius:6px;overflow:hidden;background:var(--linen);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:2px 4px 12px rgba(44,31,20,.18)}
+.fr-cover img{width:100%;height:100%;object-fit:cover}
+.fr-title{font-family:var(--fh);font-size:17px;font-weight:700;font-style:italic;color:var(--text);line-height:1.2;margin-bottom:3px}
+.fr-author{font-size:12px;color:var(--textm);margin-bottom:8px}
+.fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12.5px}
+.fr-key{color:var(--textm);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.fr-val{color:var(--text2);font-weight:600}
+
+/* =====================
+   P2: GALLERY
+   ===================== */
+.gallery-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.gcov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}
+.gcov-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;cursor:pointer;transition:all var(--t);box-shadow:var(--sh1)}
+.gcov-card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.gcov-img{width:100%;height:190px;background:var(--linen);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;position:relative}
+.gcov-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.gcov-card:hover .gcov-img img{transform:scale(1.05)}
+.gcov-fav{position:absolute;top:7px;right:7px;background:rgba(255,255,255,.9);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.gcov-body{padding:11px 12px}
+.gcov-title{font-family:var(--fh);font-size:13px;font-weight:600;font-style:italic;color:var(--text);line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:3px}
+.gcov-author{font-size:11px;color:var(--textm)}
+
+/* =====================
+   P3: TRACKER
+   ===================== */
+.tracker-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.tr-search{flex:1;min-width:180px;max-width:280px;position:relative}
+.tr-search input{padding-left:32px}
+.sr-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--textm);pointer-events:none}
+.fpills{display:flex;gap:4px;flex-wrap:wrap}
+.fp{background:none;border:1.5px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--textm);cursor:pointer;transition:all var(--t)}
+.fp:hover{border-color:var(--lila2);color:var(--lila)}
+.fp.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tr-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;padding:9px 13px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--textm);border-bottom:1.5px solid var(--border);background:var(--linen);white-space:nowrap}
+tbody td{padding:11px 13px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--lilasf)}
+.cover-xs{width:30px;height:42px;border-radius:3px;overflow:hidden;background:var(--linen);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:1px 2px 5px rgba(44,31,20,.15)}
+.cover-xs img{width:100%;height:100%;object-fit:cover}
+.stars-s{font-size:11px}
+
+/* =====================
+   P4: WISHLIST
+   ===================== */
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.wcard{background:var(--cream);border:1px solid var(--border);border-radius:var(--rlg);padding:18px;box-shadow:var(--sh1);transition:all var(--t)}
+.wcard:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.wcard-title{font-family:var(--fh);font-size:15px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:3px;line-height:1.2}
+.wcard-author{font-size:12px;color:var(--textm);margin-bottom:10px}
+.wcard-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wcard-price{font-family:var(--fh);font-size:18px;font-weight:700;color:var(--lila)}
+.wcard-actions{display:flex;gap:7px}
+.wcard-bought{background:var(--sagesf);border:1px solid var(--sage2);border-radius:var(--r);padding:11px;font-size:12px;color:var(--sage);font-weight:700;text-align:center;margin-top:8px}
+
+/* =====================
+   P5: BUDGET
+   ===================== */
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.budget-full{grid-column:1/-1}
+.chart-h{font-family:var(--fh);font-size:15px;font-weight:600;font-style:italic;color:var(--text);margin-bottom:14px}
+.cw{position:relative;height:220px}
+.cw-lg{height:260px}
+.spent-total{font-family:var(--fh);font-size:42px;font-weight:700;color:var(--lila);line-height:1}
+.budget-timeline{display:flex;flex-direction:column;gap:10px}
+.bt-item{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r)}
+.bt-date{font-size:11px;color:var(--textm);width:80px;flex-shrink:0}
+.bt-title{flex:1;font-size:13px;font-weight:600;color:var(--text2)}
+.bt-amt{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--lila)}
+
+/* =====================
+   P6: ADD BOOK
+   ===================== */
+.add-layout{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start}
+.add-prev{position:sticky;top:76px;background:linear-gradient(135deg,#FDF0F8,#F5EDF8 60%,#EEF3F8);border:1px solid var(--border);border-radius:var(--rxl);padding:28px 22px;text-align:center;box-shadow:var(--sh1)}
+.ap-cover{width:110px;height:155px;border-radius:8px;overflow:hidden;background:var(--linen);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 14px;box-shadow:3px 5px 18px rgba(44,31,20,.18)}
+.ap-cover img{width:100%;height:100%;object-fit:cover}
+.ap-title{font-family:var(--fh);font-size:15px;font-weight:700;font-style:italic;color:var(--text);margin-bottom:3px;line-height:1.2}
+.ap-author{font-size:12px;color:var(--textm);margin-bottom:12px}
+.ap-count{font-family:var(--fh);font-size:30px;font-weight:700;color:var(--lila);line-height:1}
+.ap-clbl{font-size:10.5px;color:var(--textm);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.star-row{display:flex;gap:6px;margin-top:4px}
+.sr{background:none;border:none;font-size:22px;cursor:pointer;opacity:.25;transition:all var(--t);line-height:1}
+.sr.on,.sr:hover{opacity:1;transform:scale(1.15)}
+.spice-row{display:flex;gap:6px;margin-top:4px}
+.spr{background:none;border:none;font-size:20px;cursor:pointer;opacity:.25;transition:opacity var(--t)}
+.spr.on{opacity:1}
+
+/* EMPTY */
+.empty{text-align:center;padding:56px 20px;color:var(--textm)}
+.ei{font-size:42px;margin-bottom:10px}
+.et{font-family:var(--fh);font-size:17px;font-style:italic;color:var(--text2);margin-bottom:7px}
+
+@media(max-width:900px){
+  .wrap{padding:24px 16px 60px}
+  .nav{padding:0 14px}
+  .add-layout,.home-grid,.budget-grid{grid-template-columns:1fr}
+  .add-prev{position:static}
+  .gr3{grid-template-columns:1fr 1fr}
+  .gcov-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+@media(max-width:600px){
+  .gr2,.gr3{grid-template-columns:1fr}
+  .srow{flex-direction:column}
+}
+
+
+.theme-dot-lg{border:2px solid transparent;border-radius:var(--r);padding:7px 14px;cursor:pointer;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);transition:all var(--t);letter-spacing:.02em}
+.theme-dot-lg:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.theme-dot-lg.active{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.theme-pill{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;padding:12px 10px;border-radius:var(--rlg);border:2px solid var(--border);transition:all var(--t);min-width:70px;user-select:none}
+.theme-pill:hover{border-color:var(--acc2);background:var(--linen);transform:translateY(-2px)}
+.theme-pill.active{border-color:var(--acc);background:var(--accsf);box-shadow:0 0 0 2px var(--acc)}
+.theme-pill-dot{width:34px;height:34px;border-radius:50%;box-shadow:var(--sh1);flex-shrink:0}
+.theme-pill-name{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;text-align:center;line-height:1.2}
+/* SETTINGS */
+.s-theme-opt{cursor:pointer;text-align:center;padding:10px 6px;border-radius:var(--r);border:2px solid transparent;transition:all var(--t)}
+.s-theme-opt:hover{border-color:var(--acc2);background:var(--linen)}
+.s-theme-opt.active{border-color:var(--acc);background:var(--accsf)}
+.s-theme-swatch{width:36px;height:36px;border-radius:50%;margin:0 auto 6px;box-shadow:var(--sh1)}
+.s-theme-name{font-size:11px;font-weight:700;color:var(--textm);text-transform:uppercase;letter-spacing:.05em}
+.s-genre-tag{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:600;border:1.5px solid transparent;cursor:default;transition:all var(--t)}
+.s-genre-tag button{background:none;border:none;cursor:pointer;font-size:13px;line-height:1;padding:0;margin-left:2px;opacity:.6;transition:opacity var(--t)}
+.s-genre-tag button:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand" onclick="go('home')">Chapter<em>Log</em></div>
+  <div class="nav-links">
+    <button class="nl on" data-p="home"    onclick="go('home')">🏠 Library</button>
+    <button class="nl"    data-p="gallery"  onclick="go('gallery')">🖼 Gallery</button>
+    <button class="nl"    data-p="tracker"  onclick="go('tracker')">📚 Tracker</button>
+    <button class="nl"    data-p="wishlist" onclick="go('wishlist')">✨ Wishlist</button>
+    <button class="nl"    data-p="budget"   onclick="go('budget')">💰 Budget</button>
+    <button class="nl"    data-p="addbook"  onclick="go('addbook')">➕ Add Book</button>
+    <button class="nl"    data-p="settings" onclick="go('settings')">⚙️ Settings</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-o btn-sm" onclick="exportData()" title="Export data as JSON">⬇ Export</button>
+    <label class="btn btn-o btn-sm" style="cursor:pointer;margin:0" title="Import data from JSON">⬆ Import<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+    <button class="btn btn-o btn-sm" onclick="openHowTo()" title="How to use ChapterLog">📖 How it works</button>
+    <button class="btn btn-o btn-sm" onclick="openDataGuide()" title="Data, devices &amp; backups">? Devices &amp; Data</button>
+    <button class="nav-add" onclick="go('addbook')">+ Add Book</button>
+  </div>
+</nav>
+
+<!-- HOW IT WORKS MODAL -->
+<div class="modal-ov" id="howto-modal" onclick="if(event.target===this)closeHowTo()">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-hdr">
+      <div class="modal-title">📖 How ChapterLog works</div>
+      <button class="btn btn-g" onclick="closeHowTo()">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:16px">
+      <div class="guide-item">
+        <div class="guide-icon">➕</div>
+        <div><div class="guide-label">How to add a book</div><div class="guide-desc">Click <strong>Add Book</strong> in the nav or the ➕ tab. Title and author are required — everything else is optional. Once saved, the book appears everywhere: Library shelf, Gallery, Tracker.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">🏠</div>
+        <div><div class="guide-label">Library — your bookshelf</div><div class="guide-desc">Your home page shows books as coloured spines on wooden shelves. Click any spine to see details. Filter by All / Finished / Reading / By Genre with the buttons above the shelf.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">🖼</div>
+        <div><div class="guide-label">Gallery — book covers</div><div class="guide-desc">All books as cover images. Sort by status, genre, rating or favourites. Books without a cover URL show a coloured placeholder.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">📚</div>
+        <div><div class="guide-label">Tracker — full table</div><div class="guide-desc">Every book in a table: title, author, genre, status, rating, spice, dates, cost. Statuses are <strong>Wishlist → Purchased → Reading → Finished</strong>. Search, filter, edit or delete anything here.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">✨</div>
+        <div><div class="guide-label">Wishlist — books to buy</div><div class="guide-desc">Add books you want to buy. Each book added to the Wishlist is automatically added to your Tracker with status "Wishlist". When you click <em>Mark Purchased</em>, it updates to "Purchased" in your Tracker and disappears from the wishlist view.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">💰</div>
+        <div><div class="guide-label">Budget — spending overview</div><div class="guide-desc">Tracks all money spent on books by genre, format, and month. Filter by year. Add monthly subscriptions (Audible, Kindle Unlimited…) in the Subscriptions section — they show separately.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">⚙️</div>
+        <div><div class="guide-label">Settings</div><div class="guide-desc">Change the currency symbol, set your reading goal per year, manage genres, switch themes, and export/import your data — all in one place.</div></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-p" onclick="closeHowTo()">Got it ✦</button></div>
+  </div>
+</div>
+
+<!-- DATA GUIDE MODAL -->
+<div class="modal-ov" id="data-guide-modal" onclick="if(event.target===this)closeDataGuide()">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-hdr">
+      <div class="modal-title">💾 Your Data & Devices</div>
+      <button class="btn btn-g" onclick="closeDataGuide()">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--accsf);border:1.5px solid var(--acc2);border-radius:var(--r);padding:14px 16px">
+        <div style="font-weight:700;font-size:13px;color:var(--acc);margin-bottom:6px">⚠️ Important — your data lives in this browser only</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.65">ChapterLog works <strong>100% offline</strong> — no account needed. But your books are saved <em>only</em> in this browser on this device. If you switch browser or device, you start fresh unless you export first.</div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">⬇</div>
+        <div><div class="guide-label">Save a backup — Export JSON</div><div class="guide-desc">Click <strong>Export</strong> in Settings or the top bar. Downloads a <code>.json</code> file — save it in iCloud, Google Drive, or your desktop. It contains your entire library.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">⬆</div>
+        <div><div class="guide-label">Restore from backup — Import JSON</div><div class="guide-desc">Click <strong>Import</strong>, select your saved <code>.json</code> file, and your library is fully restored. Use this to move between devices or recover after clearing the browser.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">📱</div>
+        <div><div class="guide-label">Using on iPad or iPhone</div><div class="guide-desc">Open the HTML file in <strong>Safari</strong>. Tap Share → <em>Add to Home Screen</em> to make it behave like an app. Safari may wipe storage after long periods of inactivity — export regularly.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">💻</div>
+        <div><div class="guide-label">Using on Mac or PC</div><div class="guide-desc">Double-click the <code>ChapterLog.html</code> file to open it in Chrome, Safari, Firefox, or Edge. Data saves automatically as you use it.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">🔄</div>
+        <div><div class="guide-label">Moving to a new device</div><div class="guide-desc">1. Export data from the old device. 2. Copy <code>ChapterLog.html</code> + your <code>.json</code> backup to the new device. 3. Open the file and Import to restore everything.</div></div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-icon">🗑</div>
+        <div><div class="guide-label">Clearing browser data</div><div class="guide-desc">Clearing browser history/cookies/site data will wipe ChapterLog. Always export before doing this.</div></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-p" onclick="closeDataGuide()">Got it ✦</button></div>
+  </div>
+</div>
+
+<!-- ══ P1: HOME ══ -->
+<div id="pg-home" class="pg on">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="home-hero">
+    <div class="h-eyebrow">ChapterLog ✦ Your Reading Life</div>
+    <div class="h-title" id="h-title">Welcome back, Reader ✨</div>
+    <div class="h-sub" id="h-sub">Loading your library…</div>
+    <div class="h-goal-row">
+      <span id="h-gl">Reading goal · 0 / 30 books</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <button onclick="changeGoal(-1)" style="background:rgba(255,255,255,.18);border:none;color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;line-height:1">−</button>
+        <span id="h-gp" style="min-width:34px;text-align:center">0%</span>
+        <button onclick="changeGoal(1)"  style="background:rgba(255,255,255,.18);border:none;color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;line-height:1">+</button>
+      </span>
+    </div>
+    <div class="h-gbar"><div class="h-gfill" id="h-gfill" style="width:0%"></div></div>
+  </div>
+
+  <div class="srow" id="h-stats"></div>
+
+  <!-- BOOKSHELF SECTION -->
+  <div class="shelf-section">
+    <div class="shelf-section-hdr">
+      <div>
+        <div class="ph" style="font-size:22px">My Bookshelf</div>
+        <div class="ps" style="margin-bottom:0">Click any spine to open its details ✦</div>
+      </div>
+      <div class="shelf-filter-tabs" id="shelf-tabs">
+        <button class="sft on" data-sf="all"      onclick="setShelfFilter(this,'all')">All Books</button>
+        <button class="sft"    data-sf="Finished"  onclick="setShelfFilter(this,'Finished')">Finished</button>
+        <button class="sft"    data-sf="Reading"   onclick="setShelfFilter(this,'Reading')">Reading</button>
+        <button class="sft"    data-sf="genre"     onclick="setShelfFilter(this,'genre')">By Genre</button>
+      </div>
+    </div>
+    <div id="bookshelf-container"></div>
+  </div>
+
+  <!-- BOTTOM: FINDER + CHARTS -->
+  <div class="home-grid">
+    <div class="card cp">
+      <div class="ct">🔍 Book Finder</div>
+      <div class="fg">
+        <label>Search for a book</label>
+        <input type="text" id="finder-input" placeholder="Type a title or author…" oninput="runFinder()">
+      </div>
+      <div id="finder-results" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card cp">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div class="ct" style="margin:0">📊 Books Finished by Month</div>
+          <select id="home-monthly-year" onchange="renderHomeCharts()" style="width:90px;padding:5px 8px;font-size:12px;border-radius:var(--r)">
+          </select>
+        </div>
+        <div class="cw"><canvas id="ch-home-monthly"></canvas></div>
+      </div>
+      <div class="card cp">
+        <div class="ct">📚 Genres</div>
+        <div class="cw"><canvas id="ch-home-genre"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ P2: GALLERY ══ -->
+<div id="pg-gallery" class="pg">
+<div class="wrap">
+  <div class="ph">Book Gallery</div>
+  <div class="ps">All your books, beautifully displayed ✦</div>
+
+  <div class="gallery-controls">
+    <input type="text" id="gal-search" placeholder="Search…" oninput="renderGallery()" style="max-width:240px">
+    <div class="fpills" id="gal-filters">
+      <button class="fp on" data-gf="all" onclick="galFilter(this,'all')">All</button>
+      <button class="fp" data-gf="Finished" onclick="galFilter(this,'Finished')">Finished</button>
+      <button class="fp" data-gf="Reading" onclick="galFilter(this,'Reading')">Reading</button>
+      <button class="fp" data-gf="Purchased" onclick="galFilter(this,'Purchased')">Purchased</button>
+      <button class="fp" data-gf="Wishlist" onclick="galFilter(this,'Wishlist')">Wishlist</button>
+      <button class="fp" data-gf="fav" onclick="galFilter(this,'fav')">❤ Favs</button>
+    </div>
+    <select id="gal-sort" onchange="renderGallery()" style="width:150px;flex-shrink:0">
+      <option value="added">Recently Added</option>
+      <option value="title">A–Z Title</option>
+      <option value="author">Author</option>
+      <option value="stars">Highest Rated</option>
+      <option value="genre">Genre</option>
+    </select>
+  </div>
+  <div class="gcov-grid" id="gal-grid"></div>
+</div>
+</div>
+
+<!-- ══ P3: TRACKER ══ -->
+<div id="pg-tracker" class="pg">
+<div class="wrap">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div class="ph">Book Tracker</div>
+      <div class="ps" style="margin-bottom:0" id="tr-count">0 books total</div>
+    </div>
+    <button class="btn btn-p" onclick="go('addbook')">+ Add Book</button>
+  </div>
+
+  <div class="srow" id="tr-stats"></div>
+
+  <div class="tracker-bar">
+    <div class="tr-search">
+      <span class="sr-ico">🔍</span>
+      <input type="text" id="tr-search" placeholder="Search…" oninput="renderTracker()">
+    </div>
+    <div class="fpills" id="tr-filters">
+      <button class="fp on" data-tf="all" onclick="trFilter(this,'all')">All</button>
+      <button class="fp" data-tf="Wishlist" onclick="trFilter(this,'Wishlist')">Wishlist</button>
+      <button class="fp" data-tf="Purchased" onclick="trFilter(this,'Purchased')">Purchased</button>
+      <button class="fp" data-tf="Reading" onclick="trFilter(this,'Reading')">Reading</button>
+      <button class="fp" data-tf="Finished" onclick="trFilter(this,'Finished')">Finished</button>
+      <button class="fp" data-tf="fav" onclick="trFilter(this,'fav')">❤ Favs</button>
+    </div>
+    <select id="tr-genre" onchange="renderTracker()" style="width:130px;flex-shrink:0">
+      <option value="">All Genres</option>
+    </select>
+  </div>
+
+  <div class="card tr-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:38px"></th>
+          <th>Title</th><th>Author</th><th>Genre</th><th>Status</th>
+          <th>Rating</th><th>Spice</th><th>Progress</th><th>Started</th><th>Finished</th><th>Cost</th><th>Fav</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="tr-tbody"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══ P4: WISHLIST ══ -->
+<div id="pg-wishlist" class="pg">
+<div class="wrap">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:10px">
+    <div><div class="ph">Wishlist ✨</div><div class="ps" style="margin-bottom:0">Books you're dreaming of reading</div></div>
+    <button class="btn btn-p" onclick="openAddWish()">+ Add to Wishlist</button>
+  </div>
+  <div class="srow" id="wish-stats" style="margin-top:24px"></div>
+  <div class="wish-grid" id="wish-grid"></div>
+</div>
+</div>
+
+<!-- ══ P5: BUDGET ══ -->
+<div id="pg-budget" class="pg">
+<div class="wrap">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+    <div><div class="ph">Budget Overview 💰</div><div class="ps" style="margin-bottom:0">Track what you've spent on books over time</div></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <label style="text-transform:none;font-size:12px;letter-spacing:0;margin:0">Year:</label>
+      <select id="bud-year-sel" onchange="renderBudget()" style="width:90px;padding:6px 10px;font-size:12.5px">
+        <option value="all">All Time</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+      </select>
+    </div>
+  </div>
+  <div class="srow" id="bud-stats" style="margin-top:20px"></div>
+  <div class="budget-grid">
+    <div class="card cp">
+      <div class="chart-h">Spending by Genre</div>
+      <div class="cw"><canvas id="ch-bud-genre"></canvas></div>
+    </div>
+    <div class="card cp">
+      <div class="chart-h">Spending by Format</div>
+      <div class="cw"><canvas id="ch-bud-format"></canvas></div>
+    </div>
+    <div class="card cp budget-full">
+      <div class="chart-h">Monthly Spending</div>
+      <div class="cw cw-lg"><canvas id="ch-bud-monthly"></canvas></div>
+    </div>
+    <div class="card cp">
+      <div class="chart-h">Wishlist Budget Needed</div>
+      <div style="display:flex;align-items:center;gap:24px;margin-top:8px">
+        <div>
+          <div class="spent-total" id="bud-wish-total">€0</div>
+          <div style="font-size:12px;color:var(--textm);margin-top:4px">estimated spend</div>
+        </div>
+        <div class="cw" style="flex:1;height:160px"><canvas id="ch-bud-wish"></canvas></div>
+      </div>
+    </div>
+    <div class="card cp">
+      <div class="chart-h">Spend Timeline</div>
+      <div class="budget-timeline" id="bud-timeline" style="max-height:200px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTIONS -->
+  <div style="margin-top:32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <div class="ct" style="font-size:18px;margin:0">📱 Monthly Subscriptions</div>
+      <button class="btn btn-p btn-sm" onclick="openAddSub()">+ Add Subscription</button>
+    </div>
+    <div class="srow" id="sub-stats" style="margin-bottom:20px"></div>
+    <div class="card cp">
+      <div id="sub-list"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ADD SUBSCRIPTION MODAL -->
+<div class="modal-ov" id="sub-modal" onclick="if(event.target===this)closeSubModal()">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-hdr">
+      <div class="modal-title" id="sub-modal-title">Add Subscription</div>
+      <button class="btn btn-g" onclick="closeSubModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="sub-edit-id">
+      <div class="fg"><label>Service Name</label><input type="text" id="sub-name" placeholder="e.g. Audible, Kindle Unlimited…"></div>
+      <div class="gr2">
+        <div class="fg"><label>Monthly Cost (€)</label><input type="number" id="sub-cost" placeholder="9.99" min="0" step="0.01"></div>
+        <div class="fg"><label>Billing Day</label><input type="number" id="sub-day" placeholder="1" min="1" max="31"></div>
+      </div>
+      <div class="fg"><label>Category</label>
+        <select id="sub-cat">
+          <option>Audiobook</option><option>Ebook</option><option>Both</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Notes</label><input type="text" id="sub-notes" placeholder="Optional notes…"></div>
+      <div class="fg">
+        <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="sub-active" style="width:auto" checked> Active subscription
+        </label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-g" onclick="closeSubModal()">Cancel</button>
+      <button class="btn btn-p" onclick="saveSub()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ P7: SETTINGS ══ -->
+<div id="pg-settings" class="pg">
+<div class="wrap">
+  <div class="ph">Settings ⚙️</div>
+  <div class="ps">Personalise ChapterLog and manage your data ✦</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+
+    <!-- Reading Goals -->
+    <div class="card cp">
+      <div class="ct">📅 Reading Goals</div>
+      <div class="fg">
+        <label>Year</label>
+        <select id="s-goal-year" onchange="loadGoalForYear()">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Books to finish this year</label>
+        <input type="number" id="s-goal-val" placeholder="e.g. 30" min="1" max="500">
+      </div>
+      <button class="btn btn-p" onclick="saveGoalForYear()">Save Goal</button>
+      <div id="s-goal-preview" style="margin-top:14px;font-size:13px;color:var(--textm)"></div>
+    </div>
+
+    <!-- Profile -->
+    <div class="card cp">
+      <div class="ct">👤 Your Profile</div>
+      <div class="fg"><label>Your Name</label><input type="text" id="s-name" placeholder="Reader"></div>
+      <div class="fg">
+        <label>Currency Symbol</label>
+        <select id="s-currency">
+          <optgroup label="Most Used">
+            <option value="€">€ Euro</option>
+            <option value="$">$ US Dollar</option>
+            <option value="£">£ British Pound</option>
+            <option value="CHF">CHF Swiss Franc</option>
+            <option value="CA$">CA$ Canadian Dollar</option>
+            <option value="A$">A$ Australian Dollar</option>
+          </optgroup>
+          <optgroup label="Europe">
+            <option value="zł">zł Polish Złoty</option>
+            <option value="kr">kr Swedish Krona / NOK / DKK</option>
+            <option value="Kč">Kč Czech Koruna</option>
+            <option value="Ft">Ft Hungarian Forint</option>
+            <option value="lei">lei Romanian Leu</option>
+            <option value="лв">лв Bulgarian Lev</option>
+            <option value="kn">kn Croatian Kuna</option>
+            <option value="₴">₴ Ukrainian Hryvnia</option>
+            <option value="₽">₽ Russian Ruble</option>
+          </optgroup>
+          <optgroup label="Asia &amp; Pacific">
+            <option value="¥">¥ Japanese Yen</option>
+            <option value="₩">₩ South Korean Won</option>
+            <option value="₹">₹ Indian Rupee</option>
+            <option value="¥CN">¥ Chinese Yuan (CNY)</option>
+            <option value="HK$">HK$ Hong Kong Dollar</option>
+            <option value="S$">S$ Singapore Dollar</option>
+            <option value="NT$">NT$ New Taiwan Dollar</option>
+            <option value="฿">฿ Thai Baht</option>
+            <option value="₫">₫ Vietnamese Dong</option>
+            <option value="Rp">Rp Indonesian Rupiah</option>
+            <option value="RM">RM Malaysian Ringgit</option>
+            <option value="₱">₱ Philippine Peso</option>
+            <option value="PKR">₨ Pakistani Rupee</option>
+            <option value="৳">৳ Bangladeshi Taka</option>
+            <option value="NZ$">NZ$ New Zealand Dollar</option>
+          </optgroup>
+          <optgroup label="Americas">
+            <option value="Mex$">Mex$ Mexican Peso</option>
+            <option value="R$">R$ Brazilian Real</option>
+            <option value="ARS$">ARS$ Argentine Peso</option>
+            <option value="CLP$">CLP$ Chilean Peso</option>
+            <option value="COP$">COP$ Colombian Peso</option>
+            <option value="S/.">S/. Peruvian Sol</option>
+          </optgroup>
+          <optgroup label="Middle East &amp; Africa">
+            <option value="₺">₺ Turkish Lira</option>
+            <option value="₪">₪ Israeli Shekel</option>
+            <option value="﷼">﷼ Saudi Riyal / AED</option>
+            <option value="EGP">EGP Egyptian Pound</option>
+            <option value="ZAR">R South African Rand</option>
+            <option value="NGN">₦ Nigerian Naira</option>
+            <option value="KES">KSh Kenyan Shilling</option>
+            <option value="GHS">₵ Ghanaian Cedi</option>
+            <option value="MAD">MAD Moroccan Dirham</option>
+          </optgroup>
+        </select>
+      </div>
+      <button class="btn btn-p" onclick="saveProfile()">Save Profile</button>
+    </div>
+
+    <!-- Genres -->
+    <div class="card cp" style="grid-column:1/-1">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div class="ct" style="margin:0">🏷 Genres <span id="genre-count" style="font-family:var(--fb);font-size:13px;font-weight:400;color:var(--textm)"></span></div>
+      </div>
+      <div id="s-genre-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px"></div>
+      <div style="display:flex;gap:8px;max-width:360px">
+        <input type="text" id="s-genre-new" placeholder="Add a genre…" style="flex:1" onkeydown="if(event.key==='Enter')addSettingsGenre()">
+        <button class="btn btn-p btn-sm" onclick="addSettingsGenre()">+ Add Genre</button>
+      </div>
+    </div>
+
+    <!-- Display / Themes -->
+    <div class="card cp" style="grid-column:1/-1">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <div class="ct" style="margin:0">🎨 Colour &amp; Display</div>
+        <button id="dark-mode-toggle" class="btn btn-o" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--textm);margin-bottom:14px">☀️ Light Themes</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+        <div class="theme-pill" data-theme="purple" onclick="setTheme('purple')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#D0B8E8,#8B6DB8)"></div>
+          <div class="theme-pill-name">Purple</div>
+        </div>
+        <div class="theme-pill" data-theme="brown" onclick="setTheme('brown')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#D4B07A,#9A7040)"></div>
+          <div class="theme-pill-name">Brown</div>
+        </div>
+        <div class="theme-pill" data-theme="rosegold" onclick="setTheme('rosegold')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#EAB0C0,#C06070)"></div>
+          <div class="theme-pill-name">Rose Gold</div>
+        </div>
+        <div class="theme-pill" data-theme="sage" onclick="setTheme('sage')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#90C098,#4A8050)"></div>
+          <div class="theme-pill-name">Sage</div>
+        </div>
+        <div class="theme-pill" data-theme="blush" onclick="setTheme('blush')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#F0B0CC,#C4608A)"></div>
+          <div class="theme-pill-name">Blush</div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--textm);margin-bottom:14px">🌙 Dark Themes</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="theme-pill" data-theme="midnight" onclick="setTheme('midnight')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#6848A8,#9058D8)"></div>
+          <div class="theme-pill-name">Midnight</div>
+        </div>
+        <div class="theme-pill" data-theme="darkacademia" onclick="setTheme('darkacademia')">
+          <div class="theme-pill-dot" style="background:linear-gradient(135deg,#5A4828,#C8923A)"></div>
+          <div class="theme-pill-name">Dark Academia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Management -->
+    <div class="card cp" style="grid-column:1/-1">
+      <div class="ct">💾 Data Management</div>
+      <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:600;font-size:13px;color:var(--text2);margin-bottom:6px">Export your library</div>
+          <div style="font-size:12.5px;color:var(--textm);margin-bottom:12px;line-height:1.5">Download all your books, wishlist, subscriptions and settings as a JSON backup file.</div>
+          <button class="btn btn-p" onclick="exportData()">⬇ Export JSON</button>
+        </div>
+        <div style="width:1px;background:var(--border);align-self:stretch"></div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:600;font-size:13px;color:var(--text2);margin-bottom:6px">Restore from backup</div>
+          <div style="font-size:12.5px;color:var(--textm);margin-bottom:12px;line-height:1.5">Import a previously exported JSON file to restore your data on this device.</div>
+          <label class="btn btn-p" style="cursor:pointer;display:inline-flex">⬆ Import JSON<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+        </div>
+        <div style="width:1px;background:var(--border);align-self:stretch"></div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:600;font-size:13px;color:var(--text2);margin-bottom:6px">Need help?</div>
+          <div style="font-size:12.5px;color:var(--textm);margin-bottom:12px;line-height:1.5">Learn how ChapterLog works, and how to use it across devices.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-o" onclick="openHowTo()">📖 How it works</button>
+            <button class="btn btn-o" onclick="openDataGuide()">? Devices &amp; Data</button>
+          </div>
+        </div>
+        <div style="width:1px;background:var(--border);align-self:stretch"></div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:600;font-size:13px;color:#C05070;margin-bottom:6px">⚠️ Danger Zone</div>
+          <div style="font-size:12.5px;color:var(--textm);margin-bottom:12px;line-height:1.5">Permanently delete <strong>all</strong> books, wishlist, subscriptions and settings. This cannot be undone. Export first!</div>
+          <button class="btn btn-d" onclick="deleteAllData()">🗑 Delete Everything</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══ P6: ADD BOOK ══ -->
+<div id="pg-addbook" class="pg">
+<div class="wrap">
+  <div class="ph" id="add-page-title">Add New Book</div>
+  <div class="ps">This book will appear in your Tracker, Gallery, and Bookshelf ✦</div>
+  <div class="add-layout">
+    <div>
+      <input type="hidden" id="eid">
+      <div class="fg"><label>Cover Image URL</label><input type="url" id="f-cov" placeholder="Paste a direct image link…" oninput="prevUpdate()"></div>
+      <div class="gr2 fg">
+        <div><label>Title *</label><input type="text" id="f-tit" placeholder="Book title" oninput="prevUpdate()"></div>
+        <div><label>Author *</label><input type="text" id="f-aut" placeholder="Author name" oninput="prevUpdate()"></div>
+      </div>
+      <div class="gr3 fg">
+        <div><label>Genre</label>
+          <select id="f-gen"></select>
+        </div>
+        <div><label>Format</label>
+          <select id="f-fmt">
+            <option>Paperback</option><option>Hardcover</option>
+            <option>Ebook</option><option>Audiobook</option><option>Kindle</option><option>Audible</option>
+          </select>
+        </div>
+        <div><label>Status</label>
+          <select id="f-sta">
+            <option>Wishlist</option><option>Purchased</option>
+            <option>Reading</option><option>Finished</option>
+          </select>
+        </div>
+      </div>
+      <div class="gr3 fg">
+        <div><label>Total Pages / Mins</label><input type="number" id="f-tot" placeholder="e.g. 420"></div>
+        <div><label>Current Page / Min</label><input type="number" id="f-cur" placeholder="e.g. 142"></div>
+        <div><label id="cost-label">Cost (€)</label><input type="number" id="f-cst" placeholder="e.g. 14.90" step="0.01"></div>
+      </div>
+      <div class="gr2 fg">
+        <div><label>Start Date</label><input type="date" id="f-sdt"></div>
+        <div><label>Finish Date</label><input type="date" id="f-fdt"></div>
+      </div>
+      <div class="gr2 fg">
+        <div><label>Series Name</label><input type="text" id="f-ser" placeholder="Series (optional)"></div>
+        <div><label>Series #</label><input type="number" id="f-sno" placeholder="e.g. 1" min="1"></div>
+      </div>
+      <div class="fg"><label>Star Rating</label>
+        <div class="star-row" id="star-row">
+          <button class="sr" data-v="1" onclick="setStar(1)">⭐</button>
+          <button class="sr" data-v="2" onclick="setStar(2)">⭐</button>
+          <button class="sr" data-v="3" onclick="setStar(3)">⭐</button>
+          <button class="sr" data-v="4" onclick="setStar(4)">⭐</button>
+          <button class="sr" data-v="5" onclick="setStar(5)">⭐</button>
+        </div>
+      </div>
+      <div class="fg"><label>Spice 🌶️</label>
+        <div class="spice-row" id="spice-row">
+          <button class="spr" data-v="1" onclick="setSpice(1)">🌶️</button>
+          <button class="spr" data-v="2" onclick="setSpice(2)">🌶️</button>
+          <button class="spr" data-v="3" onclick="setSpice(3)">🌶️</button>
+          <button class="spr" data-v="4" onclick="setSpice(4)">🌶️</button>
+          <button class="spr" data-v="5" onclick="setSpice(5)">🌶️</button>
+        </div>
+      </div>
+      <div class="fg"><label>Summary</label><textarea id="f-sum" rows="3" placeholder="Short synopsis…"></textarea></div>
+      <div class="fg"><label>My Review</label><textarea id="f-rev" rows="3" placeholder="Your thoughts…"></textarea></div>
+      <div class="gr2 fg">
+        <div><label>Favorite Quote</label><textarea id="f-quo" rows="2" placeholder="A line that stayed with you…"></textarea></div>
+        <div><label>Favorite Character</label><input type="text" id="f-cha" placeholder="Who captured your heart?"></div>
+      </div>
+      <div class="fg"><label>Notes</label><textarea id="f-not" rows="2" placeholder="Private notes…"></textarea></div>
+      <div class="fg">
+        <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;cursor:pointer;font-weight:500">
+          <input type="checkbox" id="f-fav" style="width:auto"> Mark as Favourite ❤
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-p" onclick="saveBook()" style="padding:10px 28px">Save Book ✦</button>
+        <button class="btn btn-o" onclick="clearForm()">Clear</button>
+      </div>
+    </div>
+
+    <div class="add-prev">
+      <div class="ap-cover" id="ap-cover"><span>📖</span></div>
+      <div class="ap-title" id="ap-title">Your book title</div>
+      <div class="ap-author" id="ap-author">Author name</div>
+      <hr style="margin:14px 0;border-color:var(--border)">
+      <div class="ap-count" id="ap-count">0</div>
+      <div class="ap-clbl">books in your library</div>
+      <hr style="margin:14px 0;border-color:var(--border)">
+      <div style="font-size:12px;color:var(--textm);font-style:italic;line-height:1.6" id="ap-whisper">Every story you keep close makes this library glow ✦</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WISH MODAL -->
+<div id="wmod-ov" style="position:fixed;inset:0;background:rgba(44,31,20,.45);z-index:400;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)">
+<div style="background:var(--cream);border-radius:20px;box-shadow:var(--sh3);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;animation:fadeUp .22s ease both">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0">
+    <div style="font-family:var(--fh);font-size:18px;font-weight:700;font-style:italic;color:var(--text)" id="wmod-title">Add to Wishlist</div>
+    <button onclick="closeWish()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--textm)">✕</button>
+  </div>
+  <div style="padding:18px 24px 24px">
+    <input type="hidden" id="weid">
+    <div class="fg"><label>Title *</label><input type="text" id="w-tit" placeholder="Book title"></div>
+    <div class="fg"><label>Author</label><input type="text" id="w-aut" placeholder="Author name"></div>
+    <div class="gr2 fg">
+      <div><label>Genre</label>
+        <select id="w-gen">
+          <option>Romance</option><option>Dark Romance</option><option>Fantasy</option>
+          <option>Romantasy</option><option>Young Adult</option><option>Fiction</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div><label>Format</label>
+        <select id="w-fmt"><option>Paperback</option><option>Hardcover</option><option>Ebook</option><option>Audiobook</option></select>
+      </div>
+    </div>
+    <div class="gr2 fg">
+      <div><label>Price (€)</label><input type="number" id="w-prc" placeholder="0.00" step="0.01"></div>
+      <div><label>Priority</label>
+        <select id="w-pri">
+          <option>🔥 Must Read</option><option>⏳ Maybe Later</option><option>💭 Someday</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Cover URL</label><input type="url" id="w-cov" placeholder="https://…"></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;padding:12px 24px;border-top:1px solid var(--border);background:var(--linen);border-radius:0 0 20px 20px">
+    <button class="btn btn-o" onclick="closeWish()">Cancel</button>
+    <button class="btn btn-p" onclick="saveWish()">Save</button>
+  </div>
+</div>
+</div>
+
+<!-- DRAWER -->
+<div class="dov" id="dov" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer" style="display:none">
+  <button class="dclose" onclick="closeDrawer()">✕</button>
+  <div class="drawer-in" id="drawer-in"></div>
+</div>
+
+<div class="toastwrap" id="toastwrap"></div>
+
+<script>
+/* ==========================
+   DATA
+   ========================== */
+const SPINE_COLORS = [
+  '#E8A4B0','#C4A0D8','#8AAEC8','#9BBF9A','#EFC09A',
+  '#D4A0C0','#A4C0D4','#C0D4A4','#D4C0A4','#A8B4E0',
+  '#F0C0C8','#A4C8C0','#D8B0C0','#B4C8D8','#C8D8B4',
+  '#F0B0C0','#B0C0F0','#C0F0B0','#D8C8B0','#B0D8C8',
+  '#E8D0A8','#C8B0E0','#A8D0C0','#E0C0A8','#B8E0D0',
+  '#F4C4D0','#D4C4F0','#C4F4D0','#F0D4C4','#D0F0E4',
+];
+
+const SAMPLE_BOOKS = [
+  {id:'b01',title:'Fourth Wing',author:'Rebecca Yarros',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781649374042-L.jpg',total:517,current:517,start:'2024-01-04',finish:'2024-01-19',stars:5,spice:4,fav:true,series:'The Empyrean',sno:'1',summary:'Enter the brutal world of a war college for dragon riders.',review:'Absolute phenomenon. Xaden Riorson lives rent-free in my head.',quote:'You are your mother\'s daughter. That is not a compliment.',character:'Xaden Riorson',notes:'',cost:22.0,color:'#7B6AAC',priority:''},
+  {id:'b02',title:'Iron Flame',author:'Rebecca Yarros',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781649374066-L.jpg',total:623,current:623,start:'2024-01-21',finish:'2024-02-12',stars:5,spice:4,fav:true,series:'The Empyrean',sno:'2',summary:'Violet returns to Basgiath knowing more secrets than ever.',review:'Even better than Fourth Wing. The ending destroyed me.',quote:'War doesn\'t care about love.',character:'Violet Sorrengail',notes:'',cost:24.0,color:'#8B5E3C',priority:''},
+  {id:'b03',title:'Onyx Storm',author:'Rebecca Yarros',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/71eglEUrlLL._AC_UF1000,1000_QL80_.jpg',total:700,current:700,start:'2024-02-14',finish:'2024-02-26',stars:5,spice:4,fav:true,series:'The Empyrean',sno:'3',summary:'Dragons, war, and impossible choices in the third Empyrean novel.',review:'The chaos I needed. That cliffhanger.',quote:'Some battles are fought on the ground. Others in the heart.',character:'Violet & Xaden',notes:'',cost:26.0,color:'#F4C4D0',priority:''},
+  {id:'b04',title:'A Court of Thorns and Roses',author:'Sarah J. Maas',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781619634442-L.jpg',total:419,current:419,start:'2024-02-28',finish:'2024-03-18',stars:5,spice:3,fav:true,series:'ACOTAR',sno:'1',summary:'A mortal woman enters the magical land of Prythian.',review:'The book that started it all.',quote:'Be glad of your human heart, Feyre.',character:'Rhysand',notes:'',cost:14.0,color:'#C8923A',priority:''},
+  {id:'b05',title:'A Court of Mist and Fury',author:'Sarah J. Maas',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781619634497-L.jpg',total:626,current:626,start:'2024-03-20',finish:'2024-04-08',stars:5,spice:4,fav:true,series:'ACOTAR',sno:'2',summary:'Feyre escapes to the Night Court.',review:'Peak fantasy romance. Rhysand is everything.',quote:'I was not a pet, not a doll, not an animal. I was a survivor.',character:'Rhysand',notes:'',cost:14.0,color:'#4A6B9C',priority:''},
+  {id:'b06',title:'A Court of Wings and Ruin',author:'Sarah J. Maas',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81KIiry-1bL._UF1000,1000_QL80_.jpg',total:699,current:699,start:'2024-04-10',finish:'2024-04-22',stars:4,spice:3,fav:false,series:'ACOTAR',sno:'3',summary:'War is coming and Feyre must choose her side.',review:'That ending though.',quote:'To the stars who listen and the dreams that are answered.',character:'Cassian',notes:'',cost:14.0,color:'#B0C0F0',priority:''},
+  {id:'b07',title:'Throne of Glass',author:'Sarah J. Maas',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781619630345-L.jpg',total:404,current:404,start:'2024-04-24',finish:'2024-05-15',stars:4,spice:1,fav:false,series:'Throne of Glass',sno:'1',summary:'An assassin competes for her freedom at the king\'s court.',review:'Celaena is one of the best fantasy heroines ever written.',quote:'Libraries were full of ideas — perhaps the most dangerous weapons.',character:'Celaena Sardothien',notes:'',cost:13.0,color:'#8BAF8A',priority:''},
+  {id:'b08',title:'Crown of Midnight',author:'Sarah J. Maas',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/813Z5nef4tL._AC_UF1000,1000_QL80_.jpg',total:418,current:418,start:'2024-05-17',finish:'2024-05-28',stars:5,spice:1,fav:true,series:'Throne of Glass',sno:'2',summary:'Celaena begins to uncover a dark truth about the king.',review:'The twist. THE TWIST.',quote:'No. I can survive this. I will survive this.',character:'Celaena',notes:'',cost:13.0,color:'#C8D8B4',priority:''},
+  {id:'b09',title:'The Name of the Wind',author:'Patrick Rothfuss',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg',total:662,current:662,start:'2024-05-30',finish:'2024-06-08',stars:5,spice:0,fav:true,series:'Kingkiller Chronicle',sno:'1',summary:'The story of Kvothe, a legendary wizard, told in his own words.',review:'Gorgeous prose. The best narrator I\'ve ever read.',quote:'Words are pale shadows of forgotten names.',character:'Kvothe',notes:'',cost:13.0,color:'#C05070',priority:''},
+  {id:'b10',title:'The Way of Kings',author:'Brandon Sanderson',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/81cO02Zz6VL.jpg',total:1258,current:1258,start:'2024-06-11',finish:'2024-06-24',stars:5,spice:0,fav:true,series:'The Stormlight Archive',sno:'1',summary:'An epic fantasy of storms, ancient warriors, and world-spanning conspiracies.',review:'The longest book I\'ve ever loved.',quote:'The most important words a man can say are: I will do better.',character:'Kaladin',notes:'',cost:20.0,color:'#D4C0A4',priority:''},
+  {id:'b11',title:'The House in the Cerulean Sea',author:'TJ Klune',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/71bgrXZvbuS._AC_UF1000,1000_QL80_.jpg',total:394,current:394,start:'2024-07-05',finish:'2024-07-20',stars:5,spice:1,fav:true,series:'',sno:'',summary:'A caseworker visits a mysterious orphanage with six magical children.',review:'The coziest, most comforting book I have ever read.',quote:'You are not what others make of you. You are what you choose to be.',character:'Linus Baker',notes:'',cost:14.0,color:'#E8D0A8',priority:''},
+  {id:'b12',title:'Powerless',author:'Lauren Roberts',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'https://www.lafeltrinelli.it/images/9788822780430_0_0_536_0_75.jpg',total:485,current:485,start:'2024-07-23',finish:'2024-08-07',stars:5,spice:3,fav:true,series:'The Powerless Trilogy',sno:'1',summary:'In a kingdom where power is everything, one powerless girl fights to survive.',review:'Completely addictive. Kit is so morally grey.',quote:'Powerless was never the same as hopeless.',character:'Kitt Azer',notes:'',cost:22.0,color:'#B0D8C8',priority:''},
+  {id:'b13',title:'The Serpent and the Wings of Night',author:'Carissa Broadbent',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/71d8FSajbFL._AC_UF1000,1000_QL80_.jpg',total:432,current:432,start:'2024-08-09',finish:'2024-08-28',stars:5,spice:4,fav:true,series:'Crowns of Nyaxia',sno:'1',summary:'A human girl enters a deadly vampire competition.',review:'Absolutely unhinged in the best way. Raihn!!',quote:'I was not built to be saved. I was built to win.',character:'Raihn',notes:'',cost:16.0,color:'#E0C0A8',priority:''},
+  {id:'b14',title:'It Ends with Us',author:'Colleen Hoover',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg',total:385,current:385,start:'2024-08-30',finish:'2024-09-14',stars:5,spice:3,fav:true,series:'',sno:'',summary:'A story about love, strength and impossible choices.',review:'Destroyed me completely. Cried for days.',quote:'Just because someone hurts you doesn\'t mean you can hurt others.',character:'Lily Bloom',notes:'',cost:14.0,color:'#E85578',priority:''},
+  {id:'b15',title:'It Starts with Us',author:'Colleen Hoover',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/71VtAqW0CnL._AC_UF1000,1000_QL80_.jpg',total:320,current:320,start:'2024-09-16',finish:'2024-10-03',stars:4,spice:3,fav:false,series:'',sno:'',summary:'Lily rebuilds her life and finds new love.',review:'A softer, hopeful companion to the first.',quote:'Sometimes the bravest thing is beginning again.',character:'Atlas Corrigan',notes:'',cost:14.0,color:'#E0C0A8',priority:''},
+  {id:'b16',title:'The Summer I Turned Pretty',author:'Jenny Han',genre:'Romance',format:'Audiobook',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781416968238-L.jpg',total:276,current:276,start:'2024-10-05',finish:'2024-10-17',stars:5,spice:1,fav:true,series:'The Summer I Turned Pretty',sno:'1',summary:'Belly and a summer that changes everything.',review:'Warm, nostalgic, perfect summer read.',quote:'Summer was the place where everything felt lighter.',character:'Belly',notes:'',cost:12.0,color:'#F0C098',priority:''},
+  {id:'b17',title:'Beach Read',author:'Emily Henry',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781984806734-L.jpg',total:361,current:361,start:'2024-10-19',finish:'2024-10-30',stars:5,spice:3,fav:true,series:'',sno:'',summary:'Two writers with writer\'s block swap genres for the summer.',review:'Augustus Everett is EVERYTHING.',quote:'Maybe the goal wasn\'t to find someone who could make the hurt go away.',character:'Augustus Everett',notes:'',cost:14.0,color:'#F0A4B4',priority:''},
+  {id:'b18',title:'People We Meet on Vacation',author:'Emily Henry',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://harpercollins-it.imgix.net/covers/9788869056369.jpg?auto=format&w=298',total:368,current:368,start:'2024-11-01',finish:'2024-11-20',stars:5,spice:2,fav:true,series:'',sno:'',summary:'Alex and Poppy. Best friends. One ruined trip. Ten years of silence.',review:'My heart ached the whole way through.',quote:'You make me want things I\'m not brave enough to want.',character:'Alex Nilsen',notes:'',cost:14.0,color:'#C4A0D8',priority:''},
+  {id:'b19',title:'Happy Place',author:'Emily Henry',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781984806819-L.jpg',total:400,current:400,start:'2024-11-22',finish:'2024-12-08',stars:4,spice:3,fav:false,series:'',sno:'',summary:'Broken up but pretending not to be for one last vacation.',review:'Loved the premise.',quote:'Some loves aren\'t meant to end.',character:'Wyn Connor',notes:'',cost:14.0,color:'#C8A4D4',priority:''},
+  {id:'b20',title:'Hello Stranger',author:'Katherine Center',genre:'Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/815y-PDKVbL._AC_UF1000,1000_QL80_.jpg',total:320,current:320,start:'2024-12-10',finish:'2024-12-28',stars:4,spice:2,fav:false,series:'',sno:'',summary:'An artist wakes up with face blindness and falls for a stranger.',review:'Charming and funny and incredibly sweet.',quote:'Sometimes the best things come from unexpected detours.',character:'Sam',notes:'',cost:10.0,color:'#9BBF9A',priority:''},
+  {id:'b21',title:'Book Lovers',author:'Emily Henry',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/719xncgeiJL.jpg',total:384,current:384,start:'2025-01-06',finish:'2025-01-20',stars:5,spice:3,fav:true,series:'',sno:'',summary:'A literary agent and editor keep crossing paths in a small town.',review:'Charlie Lastra is my whole personality.',quote:'I am selfish and difficult and I make no apologies for it.',character:'Charlie Lastra',notes:'',cost:14.0,color:'#C0F0B0',priority:''},
+  {id:'b22',title:'Haunting Adeline',author:'H.D. Carlton',genre:'Dark Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/911Tnk7CKXL._AC_UF1000,1000_QL80_.jpg',total:564,current:564,start:'2025-01-22',finish:'2025-02-03',stars:4,spice:5,fav:true,series:'Cat and Mouse Duet',sno:'1',summary:'A dark, twisted cat and mouse tale.',review:'Not for everyone but I was OBSESSED.',quote:'I will always find you.',character:'Zade Meadows',notes:'Read with caution.',cost:5.0,color:'#F4C4D0',priority:''},
+  {id:'b23',title:'Hunting Adeline',author:'H.D. Carlton',genre:'Dark Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/91tJe6UUxFL.jpg',total:598,current:598,start:'2025-02-05',finish:'2025-02-14',stars:4,spice:5,fav:false,series:'Cat and Mouse Duet',sno:'2',summary:'The thrilling conclusion to Adeline and Zade\'s story.',review:'Even darker. Even more intense.',quote:'You can run but you\'ll only tire yourself out.',character:'Zade Meadows',notes:'',cost:5.0,color:'#EFC09A',priority:''},
+  {id:'b24',title:'Corrupt',author:'Penelope Douglas',genre:'Dark Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/91UwFlqxLgL._UF1000,1000_QL80_.jpg',total:400,current:400,start:'2025-02-17',finish:'2025-03-04',stars:4,spice:4,fav:true,series:'Devil\'s Night',sno:'1',summary:'A girl returns home to find her tormentors waiting.',review:'Classic dark romance. The masks are iconic.',quote:'I\'m not the hero of this story.',character:'Michael Crist',notes:'',cost:13.0,color:'#B0C0F0',priority:''},
+  {id:'b25',title:'Bully',author:'Penelope Douglas',genre:'Dark Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81I9xLth3mL.jpg',total:352,current:352,start:'2025-03-06',finish:'2025-03-18',stars:4,spice:3,fav:false,series:'Fall Away',sno:'1',summary:'Her childhood bully is back, and she\'s done running.',review:'Angsty and addictive.',quote:'I wanted to hate him. I\'m not sure I ever could.',character:'Jared Trent',notes:'',cost:12.0,color:'#A8B4E0',priority:''},
+  {id:'b26',title:'Kill for Me, Kill for You',author:'A. Zavarelli',genre:'Dark Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/81jGhQT2ImL._AC_UF1000,1000_QL80_.jpg',total:440,current:440,start:'2025-03-20',finish:'2025-04-02',stars:4,spice:4,fav:true,series:'',sno:'',summary:'Two broken people bound by vengeance and obsession.',review:'Dark and atmospheric and completely gripping.',quote:'We are the things that survive the dark.',character:'Mackenna',notes:'',cost:5.0,color:'#B8E0D0',priority:''},
+  {id:'b27',title:'The Cruel Prince',author:'Holly Black',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780316310307-L.jpg',total:370,current:370,start:'2025-04-04',finish:'2025-04-13',stars:4,spice:2,fav:false,series:'The Folk of the Air',sno:'1',summary:'Mortal girl thrust into the faerie world.',review:'Jude Duarte is an icon. Cardan is insufferable in the best way.',quote:'I have lived in the human world and the faerie world, and I have never belonged to either.',character:'Jude Duarte',notes:'',cost:13.0,color:'#5A8C5A',priority:''},
+  {id:'b28',title:'The Wicked King',author:'Holly Black',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780316310321-L.jpg',total:336,current:336,start:'2025-04-15',finish:'2025-04-26',stars:5,spice:2,fav:true,series:'The Folk of the Air',sno:'2',summary:'Jude controls the king. Or does she?',review:'The power dynamics are EVERYTHING. That ending!',quote:'You have no power over me.',character:'Cardan',notes:'',cost:13.0,color:'#8C5A8C',priority:''},
+  {id:'b29',title:'From Blood and Ash',author:'Jennifer L. Armentrout',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81A-LrD-RSL._UF1000,1000_QL80_.jpg',total:622,current:622,start:'2025-04-28',finish:'2025-05-14',stars:5,spice:4,fav:true,series:'Blood and Ash',sno:'1',summary:'A Maiden bound by duty. A guard bound by secrets.',review:'Hawke. That is all.',quote:'I want to worship every inch of you.',character:'Hawke',notes:'',cost:16.0,color:'#C8B0E0',priority:''},
+  {id:'b30',title:'A Kingdom of the Wicked',author:'Kerri Maniscalco',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/71o6zrBPulL._AC_UF1000,1000_QL80_.jpg',total:368,current:368,start:'2025-05-16',finish:'2025-05-27',stars:4,spice:2,fav:false,series:'Kingdom of the Wicked',sno:'1',summary:'Sicily 1888. A girl makes a deal with a devil.',review:'Gorgeous atmosphere.',quote:'Some demons are worth the deal.',character:'Wrath',notes:'',cost:18.0,color:'#C8B0E0',priority:''},
+  {id:'b31',title:'House of Salt and Sorrows',author:'Erin A. Craig',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/A1fJCFnwnfL.jpg',total:388,current:388,start:'2025-05-29',finish:'2025-06-11',stars:4,spice:1,fav:false,series:'Sisters of the Salt',sno:'1',summary:'Twelve sisters. Six funerals. One dark secret.',review:'Atmospheric and gothic and spine-chilling.',quote:'The sea gives and the sea takes.',character:'Annaleigh',notes:'',cost:14.0,color:'#D0F0E4',priority:''},
+  {id:'b32',title:'A Touch of Darkness',author:'Scarlett St. Clair',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81n1DUvGOyL._AC_UF1000,1000_QL80_.jpg',total:340,current:340,start:'2025-06-14',finish:'2025-06-25',stars:4,spice:4,fav:true,series:'Hades & Persephone',sno:'1',summary:'Persephone falls for Hades in a modern mythology retelling.',review:'Hades is the ultimate brooding love interest.',quote:'You are a flame and I have been cold for centuries.',character:'Hades',notes:'',cost:14.0,color:'#9BBF9A',priority:''},
+  {id:'b33',title:'Silver Elite',author:'Dani Francis',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'https://www.mondadori.it/content/uploads/2026/04/978880478834HIG.webp',total:460,current:460,start:'2025-07-04',finish:'2025-07-22',stars:5,spice:3,fav:true,series:'Silver Elite',sno:'1',summary:'A girl from the lower ranks infiltrates the elite academy of her enemies.',review:'Completely fresh. The tension is incredible.',quote:'I came here to burn it all down.',character:'',notes:'',cost:22.0,color:'#8AAEC8',priority:''},
+  {id:'b97',title:'The Seven Husbands of Evelyn Hugo',author:'Taylor Jenkins Reid',genre:'Fiction',format:'Ebook',status:'Reading',cover:'https://covers.openlibrary.org/b/isbn/9781501161933-L.jpg',total:400,current:260,start:'2026-05-28',finish:'',stars:0,spice:2,fav:false,series:'',sno:'',summary:'A reclusive Hollywood icon finally tells her story.',review:'',quote:'',character:'Evelyn Hugo',notes:'',cost:10.0,color:'#C8923A',priority:''},
+  {id:'b35',title:'A Court of Silver Flames',author:'Sarah J. Maas',genre:'Fantasy',format:'Hardcover',status:'Reading',cover:'https://m.media-amazon.com/images/I/81pmbNNRTCL.jpg',total:757,current:380,start:'2025-08-13',finish:'',stars:0,spice:5,fav:true,series:'ACOTAR',sno:'4',summary:'Nesta Archeron\'s raw, savage story.',review:'',quote:'',character:'Nesta & Cassian',notes:'SO SPICY',cost:22.0,color:'#9BBF9A',priority:''},
+  {id:'b36',title:'The Atlas Six',author:'Olivie Blake',genre:'Fantasy',format:'Paperback',status:'Wishlist',cover:'https://m.media-amazon.com/images/I/71t9Gb4k2sL.jpg',total:448,current:0,start:'',finish:'',stars:0,spice:1,fav:false,series:'The Atlas',sno:'1',summary:'Six magicians compete for a secret society with impossible costs.',review:'',quote:'',character:'',notes:'On my TBR forever',cost:16.0,color:'#C8B0E0',priority:''},
+  {id:'b37',title:'Bride',author:'Ali Hazelwood',genre:'Romantasy',format:'Paperback',status:'Wishlist',cover:'https://m.media-amazon.com/images/I/71A4FxmsL-L._AC_UF1000,1000_QL80_.jpg',total:368,current:0,start:'',finish:'',stars:0,spice:3,fav:false,series:'',sno:'',summary:'A Vampyre woman is married off to the Werewolf pack leader.',review:'',quote:'',character:'',notes:'',cost:14.0,color:'#E8D0A8',priority:''},
+  {id:'b39',title:'Malibu Rising',author:'Taylor Jenkins Reid',genre:'Fiction',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/91f+Rf-4HoS._AC_UF1000,1000_QL80_.jpg',total:356,current:356,start:'2025-10-10',finish:'2025-10-22',stars:4,spice:2,fav:false,series:'',sno:'',summary:'Four famous siblings and one night that changes everything.',review:'Taylor Jenkins Reid is a genius.',quote:'Broken things can still be beautiful.',character:'Nina Riva',notes:'',cost:14.0,color:'#D4A0C0',priority:''},
+  {id:'b40',title:'The Midnight Library',author:'Matt Haig',genre:'Fiction',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/71ls-I6A5KL._AC_UF1000,1000_QL80_.jpg',total:288,current:288,start:'2025-10-24',finish:'2025-11-06',stars:4,spice:0,fav:false,series:'',sno:'',summary:'A library between life and death, holding books of unlived lives.',review:'Quietly beautiful.',quote:'Never underestimate the big importance of small things.',character:'Nora Seed',notes:'',cost:9.0,color:'#E0C0A8',priority:''},
+  {id:'b41',title:'Caraval',author:'Stephanie Garber',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81UsI4lrFaL._AC_UF1000,1000_QL80_.jpg',total:407,current:407,start:'2025-11-08',finish:'2025-11-24',stars:5,spice:1,fav:true,series:'Caraval',sno:'1',summary:'Scarlett receives a mysterious invitation to Caraval — a legendary game.',review:'Magical, lush, and utterly enchanting.',quote:'Whatever you have heard about Caraval, it is not enough.',character:'Julian',notes:'',cost:13.0,color:'#F0B0C0',priority:''},
+  {id:'b42',title:'Legendary',author:'Stephanie Garber',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81unYzab9VL._AC_UF1000,1000_QL80_.jpg',total:464,current:464,start:'2025-11-26',finish:'2025-12-07',stars:4,spice:2,fav:false,series:'Caraval',sno:'2',summary:'Tella enters Caraval to find the truth about her mother.',review:'Even more atmospheric than the first.',quote:'No one is ever the villain of their own story.',character:'Jacks',notes:'',cost:13.0,color:'#D8B0C0',priority:''},
+  {id:'b43',title:'The Gilded Wolves',author:'Roshani Chokshi',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/A18aiWE9bmL._AC_UF1000,1000_QL80_.jpg',total:388,current:388,start:'2025-12-09',finish:'2025-12-22',stars:4,spice:1,fav:false,series:'The Gilded Wolves',sno:'1',summary:'Paris 1889. A team of outcasts hunts a lost treasure.',review:'Lush and witty and so clever.',quote:'Art speaks when words fail.',character:'Severin',notes:'',cost:14.0,color:'#A4C8C0',priority:''},
+  {id:'b44',title:'Children of Blood and Bone',author:'Tomi Adeyemi',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/91EFDZyPG-L._UF1000,1000_QL80_.jpg',total:544,current:544,start:'2025-12-24',finish:'2026-01-04',stars:5,spice:1,fav:true,series:'Legacy of Orisha',sno:'1',summary:'In the land of Orisha, a girl fights to restore magic to her people.',review:'Epic. Emotional. Powerful.',quote:'If you have to be brave, be terrified first.',character:'Zelie',notes:'',cost:14.0,color:'#B4C8D8',priority:''},
+  {id:'b45',title:'The Priory of the Orange Tree',author:'Samantha Shannon',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/91JR5HRL84L._UF1000,1000_QL80_.jpg',total:848,current:848,start:'2026-01-06',finish:'2026-01-18',stars:5,spice:2,fav:true,series:'',sno:'',summary:'A dragon-riding queen, a spy, and an ancient prophecy.',review:'The lesbian dragon book of my dreams.',quote:'Fire is the great leveller.',character:'Ead Duryan',notes:'',cost:22.0,color:'#B0C0F0',priority:''},
+  {id:'b46',title:'An Ember in the Ashes',author:'Sabaa Tahir',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/8180W7UObeL._AC_UF1000,1000_QL80_.jpg',total:446,current:446,start:'2026-01-21',finish:'2026-02-03',stars:5,spice:2,fav:true,series:'An Ember in the Ashes',sno:'1',summary:'A slave girl and a soldier navigate a brutal empire.',review:'Breathless from start to finish.',quote:'You are made of all those who came before you.',character:'Laia of Serra',notes:'',cost:13.0,color:'#A4C8C0',priority:''},
+  {id:'b47',title:'Red Queen',author:'Victoria Aveyard',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/71dST2LcHNL._AC_UF1000,1000_QL80_.jpg',total:383,current:383,start:'2026-02-05',finish:'2026-02-16',stars:4,spice:1,fav:false,series:'Red Queen',sno:'1',summary:'In a world divided by blood, a Red-blooded girl discovers Silver powers.',review:'The betrayal hit differently.',quote:'Anyone can betray anyone.',character:'Maven Calore',notes:'',cost:12.0,color:'#C4A0D8',priority:''},
+  {id:'b48',title:'Shadow and Bone',author:'Leigh Bardugo',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/816JhuO1cyS.jpg',total:358,current:358,start:'2026-02-19',finish:'2026-03-04',stars:5,spice:1,fav:true,series:'Shadow and Bone',sno:'1',summary:'An orphan discovers she has a rare magical power that could destroy the Darkling.',review:'The Darkling is peak villain romance energy.',quote:'I am not ruined. I am ruination.',character:'The Darkling',notes:'',cost:13.0,color:'#D4C4F0',priority:''},
+  {id:'b49',title:'Six of Crows',author:'Leigh Bardugo',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/91v7vX+P9SL._AC_UF1000,1000_QL80_.jpg',total:462,current:462,start:'2026-03-06',finish:'2026-03-20',stars:5,spice:2,fav:true,series:'Six of Crows',sno:'1',summary:'A criminal prodigy and his crew attempt an impossible heist.',review:'The best ensemble cast in fantasy. Period.',quote:'No mourners. No funerals.',character:'Kaz Brekker',notes:'',cost:13.0,color:'#8AAEC8',priority:''},
+  {id:'b50',title:'Crooked Kingdom',author:'Leigh Bardugo',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/913DGyQ4utL._AC_UF1000,1000_QL80_.jpg',total:536,current:536,start:'2026-03-22',finish:'2026-04-04',stars:5,spice:2,fav:true,series:'Six of Crows',sno:'2',summary:'Kaz and his crew seek revenge in Ketterdam.',review:'Destroyed me emotionally. That ending.',quote:'I would come for you. I would find you.',character:'Kaz & Inej',notes:'',cost:13.0,color:'#8AAEC8',priority:''},
+  {id:'b51',title:'The Kiss Curse',author:'Erin Sterling',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/61m3OLuyA4L.jpg',total:304,current:304,start:'2026-04-07',finish:'2026-04-19',stars:4,spice:2,fav:false,series:'The Ex Hex',sno:'2',summary:'A witch meets her match when the most powerful warlock in the world comes to town.',review:'Cozy and fun and romantic.',quote:'Magic is just love with better special effects.',character:'Wells Penhallow',notes:'',cost:13.0,color:'#9BBF9A',priority:''},
+  {id:'b52',title:'The Ex Hex',author:'Erin Sterling',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/61M2eQvzFgL.jpg',total:309,current:309,start:'2026-04-22',finish:'2026-05-06',stars:4,spice:2,fav:false,series:'The Ex Hex',sno:'1',summary:'A witch cast a hex on her ex — then he comes back.',review:'Absolutely charming.',quote:'Some spells are harder to break than others.',character:'Rhys Penhallow',notes:'',cost:13.0,color:'#E8A4B0',priority:''},
+  {id:'b53',title:'The Love Hypothesis',author:'Ali Hazelwood',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://www.lafeltrinelli.it/images/9788855442695_0_0_536_0_75.jpg',total:384,current:384,start:'2026-05-08',finish:'2026-05-19',stars:4,spice:2,fav:true,series:'',sno:'',summary:'A grad student fakes a relationship with a brooding professor.',review:'Fake dating academia trope perfected.',quote:'I find you deeply irritating and yet here we are.',character:'Adam Carlsen',notes:'',cost:14.0,color:'#D0F0E4',priority:''},
+  {id:'b54',title:'In a Holidaze',author:'Christina Lauren',genre:'Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/71gVMd5R4AL._AC_UF1000,1000_QL80_.jpg',total:295,current:295,start:'2026-05-21',finish:'2026-06-01',stars:4,spice:2,fav:false,series:'',sno:'',summary:'A holiday Groundhog Day romance in a cabin.',review:'Perfect cozy Christmas read.',quote:'Some wishes come true in unexpected ways.',character:'Andrew',notes:'',cost:8.0,color:'#B4C8D8',priority:''},
+  {id:'b55',title:'Twisted Love',author:'Ana Huang',genre:'Dark Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/61uI-Uspz3L._AC_UF1000,1000_QL80_.jpg',total:378,current:378,start:'2026-06-03',finish:'2026-06-10',stars:4,spice:4,fav:true,series:'Twisted',sno:'1',summary:'The overprotective, obsessive roommate of her brother. Enemies to lovers.',review:'Classic dark romance starter pack. Obsessed.',quote:'I am not a good man. But for you, I would try.',character:'Alex Volkov',notes:'',cost:5.0,color:'#8AAEC8',priority:''},
+  {id:'b56',title:'Twisted Games',author:'Ana Huang',genre:'Dark Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/61R51+gE1ZL._AC_UF1000,1000_QL80_.jpg',total:400,current:400,start:'2024-06-26',finish:'2024-07-03',stars:4,spice:4,fav:false,series:'Twisted',sno:'2',summary:'A princess. Her bodyguard. A forbidden love.',review:'The tension is unreal.',quote:'A princess and a guard. Nothing about this was ever going to be easy.',character:'Rhys Larsen',notes:'',cost:5.0,color:'#9BBF9A',priority:''},
+  {id:'b57',title:'Ugly Love',author:'Colleen Hoover',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://www.sperling.it/content/uploads/2023/07/978882007655HIG.JPG',total:323,current:323,start:'2024-09-15',finish:'2024-09-28',stars:4,spice:4,fav:false,series:'',sno:'',summary:'Two rules: no feelings, no asking about the past.',review:'Cried. Again. Classic CoHo.',quote:'Sometimes two people have to fall apart to realise how much they need to fall back together.',character:'Miles Archer',notes:'',cost:14.0,color:'#F0C0C8',priority:''},
+  {id:'b58',title:'Reminders of Him',author:'Colleen Hoover',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/71rdsaOMvVL.jpg',total:336,current:336,start:'2024-10-18',finish:'2024-11-01',stars:5,spice:3,fav:true,series:'',sno:'',summary:'A woman tries to reconnect with her daughter after serving time in prison.',review:'The most emotionally devastated I have ever been.',quote:'Some hearts are harder to win than others.',character:'Ledger Ward',notes:'',cost:14.0,color:'#C8B0E0',priority:''},
+  {id:'b59',title:'A Heart So Fierce and Broken',author:'Brigid Kemmerer',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/91MXdksZD0L._AC_UF1000,1000_QL80_.jpg',total:392,current:392,start:'2024-12-01',finish:'2024-12-15',stars:4,spice:1,fav:false,series:'Cursebreaker',sno:'2',summary:'Grey, the commander, never wanted the crown — until now.',review:'Grey is such a compelling protagonist.',quote:'Power is only dangerous in the wrong hands.',character:'Grey',notes:'',cost:13.0,color:'#F0C0C8',priority:''},
+  {id:'b60',title:'A Curse So Dark and Lonely',author:'Brigid Kemmerer',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81f4+vQ7oKL.jpg',total:496,current:496,start:'2025-01-25',finish:'2025-02-06',stars:4,spice:1,fav:false,series:'Cursebreaker',sno:'1',summary:'A girl from DC is pulled into a kingdom and a cursed prince.',review:'Beauty and the Beast retelling done right.',quote:'She did not need to be saved. She needed to stop waiting for someone to try.',character:'Prince Rhen',notes:'',cost:13.0,color:'#C4F4D0',priority:''},
+  {id:'b61',title:'Kingdom of the Feared',author:'Kerri Maniscalco',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/91P9Zjiq5tL.jpg',total:384,current:384,start:'2025-03-15',finish:'2025-03-28',stars:4,spice:3,fav:false,series:'Kingdom of the Wicked',sno:'3',summary:'Emilia uncovers the truth about Wrath and their destiny.',review:'A satisfying conclusion to the trilogy.',quote:'Hell hath no fury like a woman who knows her worth.',character:'Wrath',notes:'',cost:18.0,color:'#9BBF9A',priority:''},
+  {id:'b62',title:'Daughter of the Moon Goddess',author:'Sue Lynn Tan',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/91798yTS+aL.jpg',total:496,current:496,start:'2025-05-20',finish:'2025-06-02',stars:5,spice:1,fav:true,series:'Celestial Kingdom',sno:'1',summary:'A Chinese mythology retelling of change the life of a jade rabbit.',review:'Stunning. Lyrical. One of the most beautiful books I have ever read.',quote:'Courage is not the absence of fear, but the triumph over it.',character:'Liwei',notes:'',cost:20.0,color:'#B0C0F0',priority:''},
+  {id:'b63',title:'The Jasmine Throne',author:'Tasha Suri',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81aYvJybjtS._UF1000,1000_QL80_.jpg',total:464,current:464,start:'2025-06-28',finish:'2025-07-10',stars:5,spice:3,fav:true,series:'Burning Kingdoms',sno:'1',summary:'A prisoner princess and a handmaiden with a deadly secret.',review:'The sapphic fantasy I did not know I needed.',quote:'She was not broken. She was being remade.',character:'Priya & Malini',notes:'',cost:15.0,color:'#A8D0C0',priority:''},
+  {id:'b64',title:'Crying in H Mart',author:'Michelle Zauner',genre:'Nonfiction',format:'Hardcover',status:'Finished',cover:'https://www.ibs.it/images/9788804754329_0_0_0_0_0.jpg',total:256,current:256,start:'2024-08-02',finish:'2024-08-12',stars:5,spice:0,fav:true,series:'',sno:'',summary:'A memoir about grief, identity, and Korean food.',review:'I sobbed. A beautiful and devastating book.',quote:'Food was the way we communicated.',character:'Michelle',notes:'',cost:18.0,color:'#F0C0C8',priority:''},
+  {id:'b65',title:'The Song of Achilles',author:'Madeline Miller',genre:'Fiction',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781408816035-L.jpg',total:352,current:352,start:'2025-06-14',finish:'2025-06-26',stars:5,spice:2,fav:true,series:'',sno:'',summary:'The story of Achilles and Patroclus.',review:'I will never recover. The most beautiful love story.',quote:'I could recognize him by touch alone, by smell; I would know him blind, by the way he breathed.',character:'Patroclus',notes:'',cost:14.0,color:'#C8A060',priority:''},
+  {id:'b66',title:'Normal People',author:'Sally Rooney',genre:'Fiction',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780571334650-L.jpg',total:288,current:288,start:'2025-07-15',finish:'2025-07-26',stars:4,spice:3,fav:false,series:'',sno:'',summary:'Connell and Marianne grow up in the same small Irish town.',review:'Devastating in the most quiet way.',quote:'She was someone he could talk to about his problems.',character:'Connell',notes:'',cost:13.0,color:'#A8B8C0',priority:''},
+  {id:'b69',title:'Piranesi',author:'Susanna Clarke',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781635575637-L.jpg',total:272,current:272,start:'2024-10-06',finish:'2024-10-12',stars:5,spice:0,fav:true,series:'',sno:'',summary:'A man lives in a labyrinthine house full of statues and tides.',review:'Nothing like it. Utterly unique and quietly devastating.',quote:'The Beauty of the House is immeasurable; its Kindness infinite.',character:'Piranesi',notes:'',cost:18.0,color:'#A0B4C8',priority:''},
+  {id:'b71',title:'A Torch Against the Night',author:'Sabaa Tahir',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81IU-r2pfNL.jpg',total:452,current:452,start:'2024-11-21',finish:'2024-12-06',stars:5,spice:2,fav:true,series:'An Ember in the Ashes',sno:'2',summary:'Laia and Elias flee the Empire.',review:'Even more intense. The world building is exceptional.',quote:'Even the darkest night must end.',character:'Laia',notes:'',cost:14.0,color:'#A8D0C0',priority:''},
+  {id:'b72',title:'Nevernight',author:'Jay Kristoff',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/8134f0UR6QL.jpg',total:448,current:448,start:'2024-12-08',finish:'2024-12-24',stars:4,spice:3,fav:false,series:'The Nevernight Chronicle',sno:'1',summary:'A girl trained as an assassin in a world with three suns.',review:'Lush, gory, theatrical. The footnotes are everything.',quote:'Beginnings are always the hardest part.',character:'Mia Corvere',notes:'',cost:14.0,color:'#E0C0A8',priority:''},
+  {id:'b73',title:'The Bear and the Nightingale',author:'Katherine Arden',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781101885932-L.jpg',total:323,current:323,start:'2025-01-04',finish:'2025-01-16',stars:5,spice:1,fav:true,series:'Winternight',sno:'1',summary:'Russian fairy tale magic and a girl who can see the spirits of the forest.',review:'Atmospheric and magical and cold. Like snow in a book.',quote:'The frost-demon breathes, and winter lives.',character:'Vasya',notes:'',cost:13.0,color:'#A0B8D0',priority:''},
+  {id:'b74',title:'The Girl Who Fell Beneath the Sea',author:'Axie Oh',genre:'Fantasy',format:'Hardcover',status:'Finished',cover:'https://m.media-amazon.com/images/I/8109-7A8ekL._UF1000,1000_QL80_.jpg',total:320,current:320,start:'2025-02-20',finish:'2025-03-02',stars:4,spice:1,fav:false,series:'',sno:'',summary:'A Korean mythology retelling — a girl enters the Sea God\'s realm.',review:'Gorgeous Korean mythology. Perfect comfort fantasy.',quote:'The sea does not give back what it takes.',character:'Mina',notes:'',cost:18.0,color:'#C4A0D8',priority:''},
+  {id:'b75',title:'These Hollow Vows',author:'Shannon Brown',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81wJReq+kAS._UF1000,1000_QL80_.jpg',total:388,current:388,start:'2025-07-28',finish:'2025-08-08',stars:3,spice:2,fav:false,series:'These Hollow Vows',sno:'1',summary:'A girl makes a deal with the fae to save her sister.',review:'A bit predictable but fun for a fae romance fix.',quote:'Not all deals are made equal.',character:'',notes:'',cost:13.0,color:'#C0F0B0',priority:''},
+  {id:'b76',title:'Funny Story',author:'Emily Henry',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780593441282-L.jpg',total:384,current:384,start:'2025-04-05',finish:'2025-04-14',stars:4,spice:2,fav:false,series:'',sno:'',summary:'A jilted bride moves in with her ex\'s new partner\'s ex.',review:'Classic Emily Henry. Cozy and witty.',quote:'The best revenge is a good story.',character:'Miles',notes:'',cost:14.0,color:'#F0C8A0',priority:''},
+  {id:'b77',title:'Part of Your World',author:'Abby Jimenez',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/71BvkD2-viL._AC_UF1000,1000_QL80_.jpg',total:384,current:384,start:'2025-04-16',finish:'2025-04-27',stars:4,spice:3,fav:false,series:'',sno:'',summary:'A surgeon and a handyman from different worlds fall in love.',review:'Warm and funny and utterly charming.',quote:'Love doesn\'t care about your zip code.',character:'Daniel',notes:'',cost:14.0,color:'#8AAEC8',priority:''},
+  {id:'b78',title:'Love Theoretically',author:'Ali Hazelwood',genre:'Romance',format:'Paperback',status:'Finished',cover:'https://m.media-amazon.com/images/I/81iE+2VfUpL.jpg',total:368,current:368,start:'2025-08-11',finish:'2025-08-21',stars:4,spice:2,fav:false,series:'',sno:'',summary:'A physicist professional girlfriend meets her nemesis.',review:'Ali Hazelwood at her nerdy, wonderful best.',quote:'Love is not a theory. It is a proof.',character:'Jack Smith',notes:'',cost:14.0,color:'#E8D0A8',priority:''},
+  {id:'b80',title:'Icebreaker',author:'Hannah Grace',genre:'Romance',format:'Ebook',status:'Finished',cover:'https://m.media-amazon.com/images/I/61RCbBCA6vL.jpg',total:416,current:416,start:'2025-09-06',finish:'2025-09-17',stars:4,spice:4,fav:true,series:'Maple Hills',sno:'1',summary:'A figure skater and a hockey player share an ice rink.',review:'Sports romance perfection. Nathan is my villain era boyfriend.',quote:'The ice is a great equalizer.',character:'Nathan Hawkins',notes:'',cost:10.0,color:'#9BBF9A',priority:''},
+  {id:'b81',title:'Wildfire',author:'Hannah Grace',genre:'Romance',format:'Ebook',status:'Finished',cover:'',total:432,current:432,start:'2025-09-19',finish:'2025-09-30',stars:4,spice:4,fav:false,series:'Maple Hills',sno:'2',summary:'A summer camp counselor and a hockey player.',review:'Even spicier than Icebreaker.',quote:'Wildfire spreads.',character:'JJ',notes:'',cost:10.0,color:'#E8C0A0',priority:''},
+  {id:'b82',title:'Better Than the Movies',author:'Lynn Painter',genre:'Romance',format:'Paperback',status:'Finished',cover:'',total:368,current:368,start:'2025-10-25',finish:'2025-11-05',stars:4,spice:1,fav:false,series:'',sno:'',summary:'A hopeless romantic needs the help of the boy next door.',review:'Sweet YA romance. A comfort read.',quote:'Reality is always better than the movies if you let it be.',character:'Wes',notes:'',cost:13.0,color:'#F4C4B8',priority:''},
+  {id:'b83',title:'Vicious',author:'V.E. Schwab',genre:'Dark Romance',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780765335340-L.jpg',total:364,current:364,start:'2025-11-07',finish:'2025-11-19',stars:5,spice:1,fav:true,series:'Villains',sno:'1',summary:'Two former college roommates become supervillains and sworn enemies.',review:'V.E. Schwab is a genius. Victor Vale is my morally grey icon.',quote:'Heroes get remembered, but legends never die.',character:'Victor Vale',notes:'',cost:14.0,color:'#3A3050',priority:''},
+  {id:'b84',title:'Credence',author:'Penelope Douglas',genre:'Dark Romance',format:'Paperback',status:'Finished',cover:'',total:512,current:512,start:'2025-11-21',finish:'2025-12-06',stars:4,spice:5,fav:false,series:'',sno:'',summary:'A girl goes to live with her distant family in the mountains.',review:'Controversial and intense. Not for everyone.',quote:'Some things only make sense in the dark.',character:'Tiernan',notes:'Read with caution.',cost:15.0,color:'#404858',priority:''},
+  {id:'b87',title:'The Bridge Kingdom',author:'Danielle L. Jensen',genre:'Romantasy',format:'Paperback',status:'Finished',cover:'',total:344,current:344,start:'2026-02-18',finish:'2026-03-02',stars:5,spice:3,fav:true,series:'Bridge Kingdom',sno:'1',summary:'A spy sent to destroy a kingdom falls for its king.',review:'Underrated gem. Lara and Aren are everything.',quote:'The most dangerous spies are the ones who fall in love with the enemy.',character:'Aren',notes:'',cost:14.0,color:'#7080A8',priority:''},
+  {id:'b88',title:'Empire of the Vampire',author:'Jay Kristoff',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'',total:736,current:736,start:'2026-03-05',finish:'2026-03-28',stars:5,spice:2,fav:true,series:'Empire of the Vampire',sno:'1',summary:'The last vampire slayer tells his story to a vampire historian.',review:'A masterpiece. Brutal and beautiful.',quote:'Every empire ends in ash.',character:'Gabriel de Leon',notes:'',cost:28.0,color:'#601828',priority:''},
+  {id:'b89',title:'Lightlark',author:'Alex Aster',genre:'Romantasy',format:'Hardcover',status:'Finished',cover:'',total:352,current:352,start:'2026-04-01',finish:'2026-04-12',stars:3,spice:2,fav:false,series:'Lightlark',sno:'1',summary:'Six rulers compete in a game to break a deadly curse.',review:'The drama around this book on BookTok was more interesting than the book itself.',quote:'Power is a crown that fits no head comfortably.',character:'',notes:'',cost:18.0,color:'#E8D090',priority:''},
+  {id:'b90',title:'The Dead and the Dark',author:'Courtney Gould',genre:'Fantasy',format:'Paperback',status:'Finished',cover:'',total:352,current:352,start:'2026-04-14',finish:'2026-04-25',stars:4,spice:1,fav:false,series:'',sno:'',summary:'A small town with dark secrets and a paranormal investigation.',review:'Atmospheric YA mystery romance.',quote:'Small towns hide the biggest secrets.',character:'',notes:'',cost:14.0,color:'#4A3860',priority:''},
+  {id:'b91',title:'Conversations with Friends',author:'Sally Rooney',genre:'Fiction',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780571333134-L.jpg',total:304,current:304,start:'2026-04-27',finish:'2026-05-08',stars:4,spice:3,fav:false,series:'',sno:'',summary:'Two college girls navigate friendship, desire, and complicated relationships.',review:'Sharp and uncomfortable in all the right ways.',quote:'I suppose I wanted to be liked more than I wanted anything else.',character:'Frances',notes:'',cost:13.0,color:'#B8C8A8',priority:''},
+  {id:'b92',title:'Daisy Jones and the Six',author:'Taylor Jenkins Reid',genre:'Fiction',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9781524798659-L.jpg',total:384,current:384,start:'2024-05-01',finish:'2024-05-13',stars:5,spice:2,fav:true,series:'',sno:'',summary:'The rise and fall of a rock band told through oral history.',review:'I listened to the soundtrack while reading and was ruined.',quote:'The music was never just music.',character:'Daisy Jones',notes:'',cost:14.0,color:'#D4A8C0',priority:''},
+  {id:'b93',title:'The Invisible Life of Addie LaRue',author:'V.E. Schwab',genre:'Fiction',format:'Hardcover',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780765387561-L.jpg',total:444,current:444,start:'2024-06-03',finish:'2024-06-17',stars:5,spice:2,fav:true,series:'',sno:'',summary:'A girl cursed to be forgotten by everyone she meets.',review:'One of the most original premises ever. I think about Addie constantly.',quote:'I remember you.',character:'Addie LaRue',notes:'',cost:22.0,color:'#C0A8D8',priority:''},
+  {id:'b94',title:'Circe',author:'Madeline Miller',genre:'Fiction',format:'Paperback',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780316556347-L.jpg',total:393,current:393,start:'2024-07-08',finish:'2024-07-22',stars:5,spice:2,fav:true,series:'',sno:'',summary:'The life of the witch Circe, daughter of Helios.',review:'Even better than Song of Achilles. The feminist retelling I needed.',quote:'Not every monster is obvious.',character:'Circe',notes:'',cost:14.0,color:'#A8C890',priority:''},
+  {id:'b95',title:'Tomorrow, and Tomorrow, and Tomorrow',author:'Gabrielle Zevin',genre:'Fiction',format:'Hardcover',status:'Finished',cover:'https://covers.openlibrary.org/b/isbn/9780593321201-L.jpg',total:401,current:401,start:'2026-05-10',finish:'2026-05-24',stars:5,spice:2,fav:true,series:'',sno:'',summary:'Two game designers and a thirty-year creative and romantic partnership.',review:'Quietly one of the best books I have ever read.',quote:'To play a game is to pretend, for a time, to be something you are not.',character:'Sam & Sadie',notes:'',cost:22.0,color:'#9090C0',priority:''},
+  {id:'b98',title:'Iron Widow',author:'Xiran Jay Zhao',genre:'Fantasy',format:'Paperback',status:'Reading',cover:'',total:394,current:185,start:'2026-06-08',finish:'',stars:0,spice:3,fav:false,series:'Iron Widow',sno:'1',summary:'A Chinese mecha warrior fights back against a patriarchal system.',review:'',quote:'',character:'Zetian',notes:'Wild ride so far',cost:16.0,color:'#C04040',priority:''},
+  {id:'b99',title:'The Wren in the Holly Library',author:'Kaoru Mori',genre:'Fiction',format:'Hardcover',status:'Purchased',cover:'',total:208,current:0,start:'',finish:'',stars:0,spice:0,fav:false,series:'',sno:'',summary:'',review:'',quote:'',character:'',notes:'',cost:28.0,color:'#C8D0B8',priority:''},
+  {id:'b100',title:'Babel',author:'R.F. Kuang',genre:'Fantasy',format:'Hardcover',status:'Wishlist',cover:'https://covers.openlibrary.org/b/isbn/9780063021426-L.jpg',total:560,current:0,start:'',finish:'',stars:0,spice:0,fav:false,series:'',sno:'',summary:'A dark academia novel about translation, colonialism, and magic silver.',review:'',quote:'',character:'',notes:'',cost:24.0,color:'#8070A0',priority:''}
+];
+
+const SAMPLE_WISHLIST = [
+  {id:'w1',title:'The Atlas Six',author:'Olivie Blake',genre:'Fantasy',format:'Paperback',price:16,priority:'🔥 Must Read',cover:''},
+  {id:'w2',title:'The Wren in the Holly Library',author:'Kaoru Mori',genre:'Fiction',format:'Hardcover',price:28,priority:'🔥 Must Read',cover:''},
+  {id:'w4',title:'A Little Life',author:'Hanya Yanagihara',genre:'Fiction',format:'Paperback',price:16,priority:'⏳ Maybe Later',cover:''},
+  {id:'w5',title:'Powerless',author:'Lauren Roberts',genre:'Romantasy',format:'Hardcover',price:22,priority:'🔥 Must Read',cover:''},
+  {id:'w6',title:'The Night Circus',author:'Erin Morgenstern',genre:'Fiction',format:'Paperback',price:13,priority:'💭 Someday',cover:''},
+  {id:'w7',title:'Funny Story',author:'Emily Henry',genre:'Romance',format:'Paperback',price:14,priority:'⏳ Maybe Later',cover:''},
+  {id:'w8',title:'King of Wrath',author:'Ana Huang',genre:'Dark Romance',format:'Ebook',price:6,priority:'🔥 Must Read',cover:''},
+];
+
+const WHISPERS=[
+  'Every story you keep close makes this library glow ✦',
+  'Some books feel like lanterns during dark seasons.',
+  'A reading life is built one gentle page at a time.',
+  'Not every book changes us loudly. Some whisper.',
+  'Stories often arrive when we need them most.',
+];
+
+function ld(k,fb){try{const d=localStorage.getItem(k);return d?JSON.parse(d):fb;}catch{return fb;}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+let books   = ld('cl3_books', SAMPLE_BOOKS);
+let wlist   = ld('cl3_wish',  SAMPLE_WISHLIST);
+const DEFAULT_GENRES_LIST = ['Romance','Dark Romance','Fantasy','Romantasy','Young Adult','Fiction','Mystery','Thriller','Horror','Sci-Fi','Classics','Nonfiction','Poetry','Self-help','Biography','Other'];
+let setup = ld('cl3_setup', {});
+// Always ensure required fields exist, even on old saved data
+if(!setup.name) setup.name = 'Reader';
+if(!setup.goal) setup.goal = 30;
+if(!setup.currency) setup.currency = '€';
+if(!setup.genres || setup.genres.length === 0) setup.genres = [...DEFAULT_GENRES_LIST];
+// Write back immediately so genres survive next page load
+try{ localStorage.setItem('cl3_setup', JSON.stringify(setup)); }catch(e){}
+let formStars=0, formSpice=0, trFilterV='all', galFilterV='all', shelfFilterV='all';
+let charts={};
+
+let subs = ld('cl3_subs', [
+  {id:'s1',name:'Audible',cost:9.99,day:1,cat:'Audiobook',notes:'1 credit/month',active:true},
+  {id:'s2',name:'Kindle Unlimited',cost:11.99,day:15,cat:'Ebook',notes:'Unlimited ebooks',active:true},
+]);
+function persist(){sv('cl3_books',books);sv('cl3_wish',wlist);sv('cl3_setup',setup);sv('cl3_subs',subs);}
+function getCurrency(){return setup.currency||'€';}
+
+/* NAV */
+function refreshGenreSelects(){
+  const genres = setup.genres || settingsGenres;
+  document.querySelectorAll('select.genre-dynamic').forEach(sel=>{
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">All Genres</option>'+genres.map(g=>'<option'+(g===cur?' selected':'')+'>'+g+'</option>').join('');
+  });
+  // Also add book genre select
+  const fg = document.getElementById('f-gen');
+  if(fg){
+    const cur = fg.value;
+    fg.innerHTML = genres.map(g=>'<option'+(g===cur?' selected':'')+'>'+g+'</option>').join('');
+  }
+}
+function go(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelector('[data-p="'+p+'"]').classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='home')     renderHome();
+  if(p==='gallery')  renderGallery();
+  if(p==='tracker')  renderTracker();
+  if(p==='wishlist') renderWishlist();
+  if(p==='budget')   renderBudget();
+  if(p==='addbook')  renderAddPage();
+  if(p==='settings') renderSettings();
+}
+
+/* HOME */
+/* ── THEME ── */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.body.setAttribute('data-theme',t);
+  document.querySelectorAll('.theme-dot,.s-theme-opt,.theme-dot-lg').forEach(d=>d.classList.toggle('active',d.dataset.theme===t));
+  sv('cl3_theme',t);
+}
+function toggleDarkMode(){
+  document.body.classList.toggle('dark-mode');
+  const on = document.body.classList.contains('dark-mode');
+  sv('cl3_darkmode', on ? '1' : '0');
+  const btn = document.getElementById('dark-mode-toggle');
+  if(btn) btn.textContent = on ? '☀️ Light Mode' : '🌙 Dark Mode';
+}
+(function(){
+  const t = localStorage.getItem('cl3_theme')||'purple';
+  document.documentElement.setAttribute('data-theme',t);
+  document.body.setAttribute('data-theme',t);
+  document.querySelectorAll('.theme-dot').forEach(d=>d.classList.toggle('active',d.dataset.theme===t));
+  if(localStorage.getItem('cl3_darkmode')==='1') document.body.classList.add('dark-mode');
+})();
+
+/* ── GUIDE ── */
+function openHowTo(){document.getElementById('howto-modal').classList.add('on');}
+function closeHowTo(){document.getElementById('howto-modal').classList.remove('on');}
+function openDataGuide(){document.getElementById('data-guide-modal').classList.add('on');}
+function closeDataGuide(){document.getElementById('data-guide-modal').classList.remove('on');}
+// legacy - keep for any remaining references
+function openGuide(){openHowTo();}
+function closeGuide(){closeHowTo();}
+
+/* ── SETTINGS ── */
+let settingsGenres = DEFAULT_GENRES_LIST;
+
+function renderSettings(){
+  // Always ensure genres are initialized
+  if(!setup.genres || setup.genres.length === 0) setup.genres = [...settingsGenres];
+  document.getElementById('s-name').value = setup.name||'';
+  document.getElementById('s-currency').value = setup.currency||'€';
+  const yr = new Date().getFullYear();
+  document.getElementById('s-goal-year').value = yr;
+  loadGoalForYear();
+  renderSettingsGenres();
+  // Update theme active states
+  const curTheme = localStorage.getItem('cl3_theme')||'purple';
+  document.querySelectorAll('.s-theme-opt,.theme-dot-lg,.theme-pill').forEach(el=>{
+    el.classList.toggle('active', el.dataset.theme===curTheme);
+  });
+  // Update dark mode button label
+  const dmBtn = document.getElementById('dark-mode-toggle');
+  if(dmBtn) dmBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
+  // Update currency label in Add Book
+  const cl = document.getElementById('cost-label');
+  if(cl) cl.textContent = 'Cost ('+getCurrency()+')';
+}
+
+function loadGoalForYear(){
+  const yr = parseInt(document.getElementById('s-goal-year').value);
+  const goals = setup.goals||{};
+  document.getElementById('s-goal-val').value = goals[yr] || setup.goal || 30;
+  // Show current progress
+  const finished = books.filter(b=>b.status==='Finished'&&b.finish&&new Date(b.finish).getFullYear()===yr).length;
+  const goal = goals[yr] || setup.goal || 30;
+  document.getElementById('s-goal-preview').textContent = yr+': '+finished+' finished out of '+goal+' goal ('+Math.round(finished/goal*100)+'%)';
+}
+
+function saveGoalForYear(){
+  const yr = parseInt(document.getElementById('s-goal-year').value);
+  const val = parseInt(document.getElementById('s-goal-val').value)||30;
+  if(!setup.goals) setup.goals={};
+  setup.goals[yr] = val;
+  // Also update default goal to current year if selected
+  if(yr===new Date().getFullYear()) setup.goal = val;
+  persist();
+  loadGoalForYear();
+  renderHome();
+  toast('📅 Goal for '+yr+' saved: '+val+' books ✦');
+}
+
+function saveProfile(){
+  setup.name = document.getElementById('s-name').value.trim()||'Reader';
+  setup.currency = document.getElementById('s-currency').value;
+  persist();
+  renderHome();
+  // Update cost label in add book
+  const cl = document.getElementById('cost-label');
+  if(cl) cl.textContent = 'Cost ('+getCurrency()+')';
+  toast('✦ Profile saved — currency: '+getCurrency());
+}
+
+const GENRE_COLORS=[
+  {bg:'#F0E8F8',border:'#D0B0E8',text:'#6A3A9A'},
+  {bg:'#E8F4F0',border:'#A8D8C8',text:'#2A7A60'},
+  {bg:'#FEF0F4',border:'#F0B0C0',text:'#B04060'},
+  {bg:'#FFF3E8',border:'#F0C090',text:'#A05020'},
+  {bg:'#EAF4FF',border:'#A8C8F0',text:'#2A50A0'},
+  {bg:'#F8F4E8',border:'#E0C880',text:'#806010'},
+  {bg:'#F0FFF4',border:'#90D8A8',text:'#2A6040'},
+  {bg:'#FFF0F8',border:'#F0A8D0',text:'#904060'},
+  {bg:'#F0F4FF',border:'#A8B8F0',text:'#3040A0'},
+  {bg:'#FFF8F0',border:'#F0D0A8',text:'#905020'},
+  {bg:'#F4FFF0',border:'#B0E8A0',text:'#3A7020'},
+  {bg:'#FFF0F0',border:'#F0B0B0',text:'#A03030'},
+  {bg:'#F0FFFF',border:'#A0D8E8',text:'#2070A0'},
+  {bg:'#FFF8FF',border:'#E0B0F0',text:'#803090'},
+  {bg:'#FFFFF0',border:'#E0E0A0',text:'#707020'},
+  {bg:'#F8F0FF',border:'#C8A0E8',text:'#602080'},
+];
+function renderSettingsGenres(){
+  if(!setup.genres) setup.genres = [...settingsGenres];
+  const cnt = setup.genres.length;
+  const countEl = document.getElementById('genre-count');
+  if(countEl) countEl.textContent = '('+cnt+')';
+  document.getElementById('s-genre-list').innerHTML = setup.genres.map((genre,i)=>{
+    const c = GENRE_COLORS[i % GENRE_COLORS.length];
+    return '<div class="s-genre-tag" style="background:'+c.bg+';border-color:'+c.border+';color:'+c.text+'">'+genre+'<button onclick="removeSettingsGenre('+i+')" title="Remove" style="color:'+c.text+'">×</button></div>';
+  }).join('');
+}
+
+function addSettingsGenre(){
+  const input = document.getElementById('s-genre-new');
+  const val = input.value.trim();
+  if(!val) return;
+  if(!setup.genres) setup.genres = [...settingsGenres];
+  setup.genres.push(val);
+  persist();
+  input.value='';
+  renderSettingsGenres();
+  toast('Genre added ✦');
+}
+
+function removeSettingsGenre(i){
+  if(!setup.genres) setup.genres = [...settingsGenres];
+  setup.genres.splice(i,1);
+  persist();
+  renderSettingsGenres();
+}
+
+/* ── EXPORT / IMPORT ── */
+function deleteAllData(){
+  if(!confirm('⚠️ This will permanently delete ALL your books, wishlist, subscriptions and settings. This cannot be undone.\n\nAre you absolutely sure?')) return;
+  if(!confirm('Last chance — are you really sure you want to delete everything?')) return;
+  books=[]; wlist=[]; subs=[]; setup={name:'Reader',goal:30,currency:'€'};
+  persist();
+  renderHome();
+  toast('🗑 All data deleted.');
+}
+
+function exportData(){
+  const data={books,wlist,subs,setup,version:1,exported:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='chapterlog-backup-'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();toast('⬇ Library exported!');
+}
+function importData(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.books){books=data.books;sv('cl3_books',books);}
+      if(data.wlist){wlist=data.wlist;sv('cl3_wish',wlist);}
+      if(data.subs){subs=data.subs;sv('cl3_subs',subs);}
+      if(data.setup){setup=data.setup;sv('cl3_setup',setup);}
+      renderHome();toast('⬆ Library imported! '+books.length+' books loaded.');
+    }catch(err){alert('Import failed: invalid JSON file.');}
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+/* ── GOAL EDITOR ── */
+function changeGoal(delta){
+  setup.goal=Math.max(1,Math.min(500,(setup.goal||30)+delta));
+  persist();renderHome();
+}
+
+/* ── WISHLIST STATUS UPDATE ── */
+
+/* ── SUBSCRIPTIONS ── */
+function openAddSub(){
+  document.getElementById('sub-edit-id').value='';
+  document.getElementById('sub-modal-title').textContent='Add Subscription';
+  document.getElementById('sub-name').value='';
+  document.getElementById('sub-cost').value='';
+  document.getElementById('sub-day').value='1';
+  document.getElementById('sub-cat').value='Audiobook';
+  document.getElementById('sub-notes').value='';
+  document.getElementById('sub-active').checked=true;
+  document.getElementById('sub-modal').classList.add('on');
+}
+function closeSubModal(){document.getElementById('sub-modal').classList.remove('on');}
+function saveSub(){
+  const name=document.getElementById('sub-name').value.trim();
+  if(!name){alert('Please enter a service name.');return;}
+  const id=document.getElementById('sub-edit-id').value;
+  const item={
+    id:id||'s'+Date.now(),
+    name,
+    cost:parseFloat(document.getElementById('sub-cost').value)||0,
+    day:parseInt(document.getElementById('sub-day').value)||1,
+    cat:document.getElementById('sub-cat').value,
+    notes:document.getElementById('sub-notes').value.trim(),
+    active:document.getElementById('sub-active').checked,
+  };
+  if(id){const i=subs.findIndex(s=>s.id===id);if(i>-1)subs[i]=item;}
+  else subs.push(item);
+  persist();closeSubModal();renderBudget();toast('Subscription saved ✦');
+}
+function editSub(id){
+  const s=subs.find(x=>x.id===id);if(!s)return;
+  document.getElementById('sub-edit-id').value=s.id;
+  document.getElementById('sub-modal-title').textContent='Edit Subscription';
+  document.getElementById('sub-name').value=s.name;
+  document.getElementById('sub-cost').value=s.cost;
+  document.getElementById('sub-day').value=s.day;
+  document.getElementById('sub-cat').value=s.cat;
+  document.getElementById('sub-notes').value=s.notes||'';
+  document.getElementById('sub-active').checked=s.active;
+  document.getElementById('sub-modal').classList.add('on');
+}
+function delSub(id){if(confirm('Remove subscription?')){subs=subs.filter(s=>s.id!==id);persist();renderBudget();toast('Subscription removed');}}
+
+function renderSubs(){
+  const active=subs.filter(s=>s.active);
+  const monthly=active.reduce((t,s)=>t+s.cost,0);
+  const annual=monthly*12;
+  document.getElementById('sub-stats').innerHTML=
+    '<div class="sblock ac"><div class="snum">€'+monthly.toFixed(2)+'</div><div class="slbl">Monthly Total</div></div>'+
+    '<div class="sblock"><div class="snum">€'+annual.toFixed(2)+'</div><div class="slbl">Annual Total</div></div>'+
+    '<div class="sblock"><div class="snum">'+active.length+'</div><div class="slbl">Active Subs</div></div>';
+  const sl=document.getElementById('sub-list');
+  if(!subs.length){sl.innerHTML='<div style="color:var(--textm);font-size:13px;font-style:italic;padding:8px 0">No subscriptions yet. Add Audible, Kindle Unlimited, etc.</div>';return;}
+  sl.innerHTML=subs.map(s=>`
+    <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="flex:1">
+        <div style="font-family:var(--fh);font-size:14px;font-weight:600;font-style:italic;color:var(--text)">${s.name}</div>
+        <div style="font-size:12px;color:var(--textm)">${s.cat}${s.notes?' · '+s.notes:''} · billed day ${s.day}</div>
+      </div>
+      <div style="font-family:var(--fh);font-size:16px;font-weight:700;color:var(--acc)">€${s.cost.toFixed(2)}/mo</div>
+      <span class="pill" style="background:${s.active?'var(--sagesf)':'var(--linen)'};color:${s.active?'#4A7A48':'var(--textm)'}">${s.active?'Active':'Paused'}</span>
+      <button class="btn btn-o btn-sm" onclick="editSub('${s.id}')">Edit</button>
+      <button class="btn btn-d btn-sm" onclick="delSub('${s.id}')">✕</button>
+    </div>`).join('').replace(/<div style="display:flex.*border-bottom[^>]*>\s*(<div[^>]*>.*?<\/div>\s*){5}<\/div>\s*$/, x=>x.replace('border-bottom:1px solid var(--border)',''));
+}
+
+function renderHome(){
+  const yr=new Date().getFullYear();
+  const h=new Date().getHours();
+  const gr=h<12?'Good morning':'Good afternoon';
+  const fin=books.filter(b=>b.status==='Finished'&&b.finish&&new Date(b.finish).getFullYear()===yr);
+  const curGoal=(setup.goals&&setup.goals[yr])||setup.goal||30;
+  const pct=Math.min(100,Math.round(fin.length/curGoal*100));
+  document.getElementById('h-title').textContent=`${gr}, ${setup.name} ✨`;
+  document.getElementById('h-sub').textContent=WHISPERS[Math.floor(Math.random()*WHISPERS.length)];
+  document.getElementById('h-gl').textContent=`Reading goal ${yr} · ${fin.length} / ${curGoal} books`;
+  document.getElementById('h-gp').textContent=pct+'%';
+  document.getElementById('h-gfill').style.width=pct+'%';
+  const reading=books.filter(b=>b.status==='Reading');
+  const wishBooks=books.filter(b=>b.status==='Wishlist');
+  const favs=books.filter(b=>b.fav);
+  document.getElementById('h-stats').innerHTML=`
+    <div class="sblock ac"><div class="snum">${fin.length}</div><div class="slbl">Finished ${yr}</div></div>
+    <div class="sblock"><div class="snum">${reading.length}</div><div class="slbl">Reading Now</div></div>
+    <div class="sblock"><div class="snum">${books.filter(b=>b.status==='Finished').length}</div><div class="slbl">All Time</div></div>
+    <div class="sblock"><div class="snum">${favs.length}</div><div class="slbl">Favourites</div></div>
+    <div class="sblock"><div class="snum">${books.length}</div><div class="slbl">Total Books</div></div>
+  `;
+  renderBookshelf();
+  renderFinderInit();
+  renderHomeCharts();
+}
+
+/* ══════════════════════════
+   BOOKSHELF — beautiful version
+   ══════════════════════════ */
+function setShelfFilter(el,v){
+  document.querySelectorAll('.sft').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on'); shelfFilterV=v; renderBookshelf();
+}
+
+// Decorative SVG objects placed on shelves
+const DECO_SVGS = [
+  // mini cactus
+  `<svg width="28" height="52" viewBox="0 0 28 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 4px">
+    <rect x="11" y="18" width="6" height="30" rx="3" fill="#7AAF7A"/>
+    <rect x="4" y="28" width="11" height="5" rx="2.5" fill="#7AAF7A"/>
+    <rect x="2" y="22" width="6" height="12" rx="3" fill="#8BC48B"/>
+    <rect x="13" y="32" width="11" height="5" rx="2.5" fill="#7AAF7A"/>
+    <rect x="18" y="26" width="6" height="12" rx="3" fill="#8BC48B"/>
+    <rect x="9" y="44" width="10" height="6" rx="3" fill="#C8923A"/>
+    <ellipse cx="14" cy="44" rx="5" ry="2" fill="#B07830"/>
+  </svg>`,
+  // small plant in pot
+  `<svg width="32" height="48" viewBox="0 0 32 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 4px">
+    <path d="M16 28 C12 20 6 16 8 10 C10 6 14 8 16 12 C18 8 22 6 24 10 C26 16 20 20 16 28Z" fill="#7AAF7A"/>
+    <path d="M16 28 C13 22 9 19 10 14" stroke="#5A8F5A" stroke-width="1" fill="none"/>
+    <path d="M16 28 C19 22 23 19 22 14" stroke="#5A8F5A" stroke-width="1" fill="none"/>
+    <rect x="10" y="34" width="12" height="10" rx="3" fill="#C49A6A"/>
+    <rect x="8" y="32" width="16" height="4" rx="2" fill="#D4AA7A"/>
+  </svg>`,
+  // candle
+  `<svg width="14" height="44" viewBox="0 0 14 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 6px">
+    <ellipse cx="7" cy="4" rx="2" ry="3" fill="#F4A020"/>
+    <ellipse cx="7" cy="5" rx="1.5" ry="2" fill="#FFD060"/>
+    <rect x="3" y="6" width="8" height="32" rx="4" fill="#FDFAF0"/>
+    <rect x="3" y="6" width="8" height="4" rx="2" fill="#F0E8D0"/>
+    <rect x="3" y="36" width="8" height="4" rx="2" fill="#E8D0A0"/>
+  </svg>`,
+  // vase with flowers
+  `<svg width="30" height="50" viewBox="0 0 30 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 4px">
+    <ellipse cx="9" cy="14" rx="4" ry="4" fill="#E8A4B0"/>
+    <ellipse cx="16" cy="10" rx="4" ry="4" fill="#F4C4A0"/>
+    <ellipse cx="22" cy="14" rx="4" ry="4" fill="#B8A0D4"/>
+    <circle cx="9" cy="14" r="2" fill="#F8D0D8"/>
+    <circle cx="16" cy="10" r="2" fill="#FFF0E0"/>
+    <circle cx="22" cy="14" r="2" fill="#D8D0F0"/>
+    <line x1="9" y1="18" x2="11" y2="28" stroke="#8BAF8A" stroke-width="1.5"/>
+    <line x1="16" y1="14" x2="15" y2="28" stroke="#8BAF8A" stroke-width="1.5"/>
+    <line x1="22" y1="18" x2="19" y2="28" stroke="#8BAF8A" stroke-width="1.5"/>
+    <path d="M8 28 C8 24 22 24 22 28 L20 42 C20 44 10 44 10 42 Z" fill="#C49A6A"/>
+    <ellipse cx="15" cy="28" rx="7" ry="2" fill="#D4AA7A"/>
+  </svg>`,
+  // small clock
+  `<svg width="26" height="44" viewBox="0 0 26 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 4px">
+    <circle cx="13" cy="18" r="12" fill="#F5EFE0" stroke="#C49A6A" stroke-width="2"/>
+    <circle cx="13" cy="18" r="9" fill="#FFFAF0" stroke="#E0D0B0" stroke-width="1"/>
+    <line x1="13" y1="18" x2="13" y2="11" stroke="#5A3A1A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="13" y1="18" x2="18" y2="20" stroke="#5A3A1A" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="13" cy="18" r="1.5" fill="#C49A6A"/>
+    <rect x="9" y="28" width="8" height="12" rx="4" fill="#D4AA7A"/>
+    <rect x="8" y="28" width="10" height="3" rx="1.5" fill="#C49A6A"/>
+  </svg>`,
+  // bookend stack
+  `<svg width="22" height="48" viewBox="0 0 22 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 3px">
+    <rect x="2" y="8"  width="18" height="10" rx="2" fill="#E8A4B0" transform="rotate(-3 11 13)"/>
+    <rect x="1" y="20" width="18" height="10" rx="2" fill="#B8A0D4" transform="rotate(2 11 25)"/>
+    <rect x="2" y="32" width="18" height="10" rx="2" fill="#8AAEC8" transform="rotate(-1 11 37)"/>
+    <rect x="3" y="44" width="16" height="3" rx="1.5" fill="#C49A6A"/>
+  </svg>`,
+  // mini photo frame
+  `<svg width="30" height="38" viewBox="0 0 30 38" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;align-self:flex-end;margin:0 4px">
+    <rect x="1" y="1" width="28" height="30" rx="3" fill="#E8D8C0" stroke="#C49A6A" stroke-width="2"/>
+    <rect x="4" y="4" width="22" height="24" rx="2" fill="#D4E8F0"/>
+    <ellipse cx="10" cy="16" rx="5" ry="6" fill="#F0C8A0"/>
+    <ellipse cx="20" cy="18" rx="4" ry="5" fill="#F0D8B0"/>
+    <rect x="10" y="32" width="10" height="5" rx="1" fill="#D4AA7A"/>
+  </svg>`,
+];
+
+function getSpineColor(book, index) {
+  if (book.color) return book.color;
+  return SPINE_COLORS[(index + (book.id.charCodeAt(1)||0)) % SPINE_COLORS.length];
+}
+
+function getSpineHeight(book, index) {
+  const seed = (book.id.charCodeAt(1)||1) * (book.id.charCodeAt(2)||1);
+  return 110 + (seed % 50); // 110–160px
+}
+
+function getSpineWidth(book, index) {
+  const seed = (book.id.charCodeAt(0)||1) + index;
+  return 28 + (seed % 18); // 28–45px
+}
+
+function renderBookshelf(){
+  const container = document.getElementById('bookshelf-container');
+  if(shelfFilterV === 'genre'){
+    // Use setup.genres as the ordered list, then add any extra genres from books not in settings
+    const settingsG = setup.genres && setup.genres.length ? setup.genres : DEFAULT_GENRES_LIST;
+    const bookGenres = [...new Set(books.map(b=>b.genre).filter(Boolean))];
+    const gs = [...settingsG, ...bookGenres.filter(g=>!settingsG.includes(g))];
+    container.innerHTML = gs.map(g => {
+      const gb = books.filter(b=>b.genre===g);
+      if(!gb.length) return ''; // skip genres with no books
+      return buildBookcase(g, gb.length, gb);
+    }).join('');
+  } else {
+    let booksToShow = books;
+    if(shelfFilterV === 'Finished') booksToShow = books.filter(b=>b.status==='Finished');
+    else if(shelfFilterV === 'Reading') booksToShow = books.filter(b=>b.status==='Reading');
+    else if(shelfFilterV === 'Wishlist') booksToShow = books.filter(b=>b.status==='Wishlist');
+    container.innerHTML = buildBookcase('', 0, booksToShow);
+  }
+}
+
+function buildBookcase(genreLabel, count, bklist){
+  const BOOKS_PER_ROW = 20;
+  const rows = [];
+  for(let i=0;i<bklist.length;i+=BOOKS_PER_ROW) rows.push(bklist.slice(i,i+BOOKS_PER_ROW));
+  if(!rows.length) rows.push([]);
+
+  function makeSpine(b, idx, ri){
+    const col = getSpineColor(b, idx);
+    const h   = getSpineHeight(b, idx);
+    const w   = getSpineWidth(b, idx);
+    const seed = (b.id.charCodeAt(0)||1) * (b.id.charCodeAt(1)||1) + ri * 7;
+    const tilt = seed % 9 === 0 ? -2 : seed % 13 === 0 ? 1.5 : 0;
+    // lighter tone for highlight edge
+    return `<div class="bspine" title="${b.title} — ${b.author}"
+      style="width:${w}px;height:${h}px;
+        background:linear-gradient(to right,${col}CC 0%,${col}FF 12%,${col}FF 80%,${col}99 100%);
+        box-shadow:inset -4px 0 8px rgba(0,0,0,.2),inset 3px 0 6px rgba(255,255,255,.22),2px 0 6px rgba(0,0,0,.15);
+        transform:rotate(${tilt}deg);transform-origin:bottom center;"
+      onclick="openDrawer('${b.id}')">
+      <span class="bspine-title">${b.title}</span>
+      <span class="bspine-auth">${b.author.split(' ').pop()}</span>
+    </div>`;
+  }
+
+  const shelvesHTML = rows.map((row, ri) => {
+    // split row into 3 segments; place deco objects between
+    const seg1end = Math.floor(row.length * 0.38);
+    const seg2end = Math.floor(row.length * 0.72);
+
+    const seg1 = row.slice(0, seg1end).map((b,bi)=>makeSpine(b,bi,ri)).join('');
+    const seg2 = row.slice(seg1end, seg2end).map((b,bi)=>makeSpine(b,seg1end+bi,ri)).join('');
+    const seg3 = row.slice(seg2end).map((b,bi)=>makeSpine(b,seg2end+bi,ri)).join('');
+
+    const decoMid  = DECO_SVGS[(ri * 3 + 1) % DECO_SVGS.length];
+    const decoEnd  = DECO_SVGS[(ri * 3 + 4) % DECO_SVGS.length];
+    const decoStart = DECO_SVGS[(ri * 3 + 2) % DECO_SVGS.length];
+
+    return `<div class="shelf-plank">
+      <div class="shelf-surface">
+        ${row.length > 8 ? decoStart : ''}
+        ${seg1}
+        ${row.length > 5 ? decoMid : ''}
+        ${seg2}
+        ${seg3}
+        ${row.length > 2 ? decoEnd : ''}
+        <div style="flex:1"></div>
+      </div>
+      <div class="shelf-board"></div>
+      <div class="shelf-gap"></div>
+    </div>`;
+  }).join('');
+
+  const labelHTML = genreLabel ? `
+    <div class="bookcase-label">
+      <span style="width:3px;height:16px;background:var(--acc);border-radius:2px;display:inline-block"></span>
+      <span>${genreLabel}</span>
+      <span style="font-size:11px;font-weight:400;color:var(--textm)">${count} book${count!==1?'s':''}</span>
+    </div>` : '';
+
+  return `<div class="bookcase-wrap">
+    ${labelHTML}
+    <div class="bookcase-frame">
+      <div class="bookcase-left-wall"></div>
+      <div class="bookcase-shelves">${shelvesHTML}</div>
+      <div class="bookcase-right-wall"></div>
+    </div>
+  </div>`;
+}
+
+/* FINDER */
+function renderFinderInit(){
+  const res=document.getElementById('finder-results');
+  res.innerHTML='<div style="color:var(--textm);font-size:13px;font-style:italic;padding:10px 0">Type above to search your library…</div>';
+}
+function runFinder(){
+  const q=document.getElementById('finder-input').value.toLowerCase().trim();
+  const res=document.getElementById('finder-results');
+  if(!q){renderFinderInit();return;}
+  const matches=books.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q));
+  if(!matches.length){res.innerHTML='<div style="color:var(--textm);font-size:13px;font-style:italic;padding:10px 0">No books found ✨</div>';return;}
+  res.innerHTML=matches.slice(0,5).map(b=>{
+    const stars=b.stars?'⭐'.repeat(b.stars):'—';
+    const spice=b.spice?'🌶️'.repeat(b.spice):'—';
+    const pct=b.total?Math.round(b.current/b.total*100):0;
+    const pillC={'Finished':'f','Reading':'r','Wishlist':'w','Purchased':'pu'}[b.status]||'w';
+    const coverHtml = b.cover
+      ? '<img src="'+b.cover+'" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">'
+      : (b.color
+        ? '<div style="width:100%;height:100%;background:'+b.color+';display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;text-align:center;padding:4px;line-height:1.2">'+b.title+'</div>'
+        : '📖');
+    return `<div class="finder-result" style="cursor:pointer" onclick="openDrawer('${b.id}')">
+      <div class="fr-header">
+        <div class="fr-cover">${coverHtml}</div>
+        <div style="flex:1;min-width:0">
+          <div class="fr-title">${b.title}</div>
+          <div class="fr-author">by ${b.author}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+            <span class="pill pill-${pillC}">${b.status}</span>
+            ${b.series?`<span class="pill" style="background:var(--goldsf);color:var(--gold)">${b.series}</span>`:''}
+          </div>
+          <div style="font-size:13px">${stars} ${spice}</div>
+        </div>
+      </div>
+      <div class="fr-grid">
+        ${b.start?`<div><div class="fr-key">Started</div><div class="fr-val">${b.start}</div></div>`:''}
+        ${b.finish?`<div><div class="fr-key">Finished</div><div class="fr-val">${b.finish}</div></div>`:''}
+        <div><div class="fr-key">Genre</div><div class="fr-val">${b.genre}</div></div>
+        <div><div class="fr-key">Format</div><div class="fr-val">${b.format}</div></div>
+        ${b.cost?`<div><div class="fr-key">Cost</div><div class="fr-val">€${parseFloat(b.cost).toFixed(2)}</div></div>`:''}
+        ${b.total&&b.status==='Reading'?`<div><div class="fr-key">Progress</div><div class="fr-val">${pct}%</div></div>`:''}
+      </div>
+      ${b.quote?`<div class="bq" style="margin-top:10px">${b.quote}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+/* HOME CHARTS */
+function renderHomeCharts(){
+  // Populate year selector
+  const yrSel = document.getElementById('home-monthly-year');
+  if(yrSel){
+    const finYears=[...new Set(books.filter(b=>b.finish).map(b=>new Date(b.finish).getFullYear()))].sort((a,b)=>b-a);
+    if(!finYears.length) finYears.push(new Date().getFullYear());
+    const curYr = parseInt(yrSel.value)||new Date().getFullYear();
+    yrSel.innerHTML = finYears.map(y=>'<option value="'+y+'"'+(y===curYr?' selected':'')+'>'+y+'</option>').join('');
+  }
+  const yr = parseInt(yrSel?.value)||new Date().getFullYear();
+  const fin=books.filter(b=>b.status==='Finished'&&b.finish&&new Date(b.finish).getFullYear()===yr);
+  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const monthly=MONTHS.map((_,i)=>fin.filter(b=>new Date(b.finish).getMonth()===i).length);
+  mkChart('ch-home-monthly','bar',{labels:MONTHS,datasets:[{data:monthly,backgroundColor:'#B8A0D4',borderRadius:5,borderSkipped:false}]},{leg:false});
+  const gC=books.filter(b=>b.status==='Finished').reduce((a,b)=>{a[b.genre]=(a[b.genre]||0)+1;return a},{});
+  const P=['#E8A4B0','#B8A0D4','#8AAEC8','#8BAF8A','#E8B89A','#C8A0B8','#A0B8C8','#D4B8A0','#A8B0D4','#E8C0A0'];
+  mkChart('ch-home-genre','doughnut',{labels:Object.keys(gC),datasets:[{data:Object.values(gC),backgroundColor:P,borderWidth:2,borderColor:'#FFF9F4'}]},{leg:true,legpos:'right'});
+}
+
+/* GALLERY */
+function galFilter(el,f){document.querySelectorAll('.fp[data-gf]').forEach(x=>x.classList.remove('on'));el.classList.add('on');galFilterV=f;renderGallery();}
+function renderGallery(){
+  const s=(document.getElementById('gal-search')?.value||'').toLowerCase();
+  const sort=document.getElementById('gal-sort')?.value||'added';
+  let list=books.filter(b=>{
+    if(galFilterV==='fav') return b.fav;
+    if(galFilterV!=='all'&&b.status!==galFilterV) return false;
+    if(s&&!b.title.toLowerCase().includes(s)&&!b.author.toLowerCase().includes(s)) return false;
+    return true;
+  });
+  if(sort==='title') list=[...list].sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort==='author') list=[...list].sort((a,b)=>a.author.localeCompare(b.author));
+  else if(sort==='stars') list=[...list].sort((a,b)=>(b.stars||0)-(a.stars||0));
+  else if(sort==='genre') list=[...list].sort((a,b)=>a.genre.localeCompare(b.genre));
+  const pillC={'Finished':'f','Reading':'r','Wishlist':'w','Purchased':'pu'};
+  const g=document.getElementById('gal-grid');
+  if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="ei">🔍</div><div class="et">No books found</div></div>';return;}
+  g.innerHTML=list.map(b=>{
+    const stars=b.stars?'⭐'.repeat(b.stars):'';
+    return `<div class="gcov-card" onclick="openDrawer('${b.id}')">
+      <div class="gcov-img">
+        ${b.cover?'<img src="'+b.cover+'" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">':'<div style="width:100%;height:100%;background:'+(b.color||'#B8A0D4')+';display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;text-align:center;padding:8px;line-height:1.3">'+b.title+'</div>'}
+        <div class="gcov-fav" onclick="event.stopPropagation();toggleFav('${b.id}')">${b.fav?'❤':'🤍'}</div>
+      </div>
+      <div class="gcov-body">
+        <div class="gcov-title">${b.title}</div>
+        <div class="gcov-author">${b.author}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+          <span class="pill pill-${pillC[b.status]||'d'}">${b.status}</span>
+          <span style="font-size:11px">${stars}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* TRACKER */
+function trFilter(el,f){document.querySelectorAll('.fp[data-tf]').forEach(x=>x.classList.remove('on'));el.classList.add('on');trFilterV=f;renderTracker();}
+function renderTracker(){
+  const s=(document.getElementById('tr-search')?.value||'').toLowerCase();
+  const gf=document.getElementById('tr-genre')?.value||'';
+  let list=books.filter(b=>{
+    if(trFilterV==='fav') return b.fav;
+    if(trFilterV!=='all'&&b.status!==trFilterV) return false;
+    if(gf&&b.genre!==gf) return false;
+    if(s&&!b.title.toLowerCase().includes(s)&&!b.author.toLowerCase().includes(s)) return false;
+    return true;
+  });
+  // Genre dropdown: union of setup.genres + genres actually in books
+  const settingsG = setup.genres && setup.genres.length ? setup.genres : DEFAULT_GENRES_LIST;
+  const bookG = [...new Set(books.map(b=>b.genre).filter(Boolean))];
+  const allG = [...new Set([...settingsG, ...bookG])].sort();
+  const gSel=document.getElementById('tr-genre');
+  const prevG=gSel.value;
+  gSel.innerHTML='<option value="">All Genres</option>'+allG.map(g=>`<option${g===prevG?' selected':''}>${g}</option>`).join('');
+  document.getElementById('tr-count').textContent=`${books.length} books total · ${list.length} shown`;
+  const fin=books.filter(b=>b.status==='Finished');
+  const pgs=fin.reduce((s,b)=>s+(b.total||0),0);
+  const spent=books.reduce((s,b)=>s+(parseFloat(b.cost)||0),0);
+  document.getElementById('tr-stats').innerHTML=`
+    <div class="sblock ac"><div class="snum">${fin.length}</div><div class="slbl">Finished</div></div>
+    <div class="sblock"><div class="snum">${books.filter(b=>b.status==='Reading').length}</div><div class="slbl">Reading</div></div>
+    <div class="sblock"><div class="snum">${pgs.toLocaleString()}</div><div class="slbl">Pages Read</div></div>
+    <div class="sblock"><div class="snum">€${spent.toFixed(0)}</div><div class="slbl">Total Spent</div></div>
+    <div class="sblock"><div class="snum">${books.filter(b=>b.stars===5).length}</div><div class="slbl">⭐⭐⭐⭐⭐</div></div>
+  `;
+  const pillC={'Finished':'f','Reading':'r','Wishlist':'w','Purchased':'pu'};
+  const tb=document.getElementById('tr-tbody');
+  if(!list.length){tb.innerHTML=`<tr><td colspan="13"><div class="empty"><div class="ei">📚</div><div class="et">No books found</div></div></td></tr>`;return;}
+  tb.innerHTML=list.map(b=>{
+    const pct=b.total?Math.round(b.current/b.total*100):0;
+    const stars=b.stars?'⭐'.repeat(b.stars):'—';
+    const spice=b.spice?'🌶️'.repeat(b.spice):'—';
+    return `<tr>
+      <td><div class="cover-xs">${b.cover?`<img src="${b.cover}" onerror="this.style.display='none'">`:`<div style="width:100%;height:100%;background:${b.color||'#B8A0D4'};border-radius:3px"></div>`}</div></td>
+      <td><strong style="color:var(--text);cursor:pointer" onclick="openDrawer('${b.id}')">${b.title}</strong>${b.series?`<div style="font-size:11px;color:var(--textm)">${b.series}${b.sno?' #'+b.sno:''}</div>`:''}</td>
+      <td>${b.author}</td>
+      <td><span class="pill" style="background:var(--linen);color:var(--textm)">${b.genre}</span></td>
+      <td><span class="pill pill-${pillC[b.status]||'d'}">${b.status}</span></td>
+      <td class="stars-s">${stars}</td>
+      <td style="font-size:11px">${spice}</td>
+      <td>${b.total?`<div style="width:70px;height:4px;background:var(--linen);border-radius:2px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--lila);border-radius:2px"></div></div><div style="font-size:10px;color:var(--textm);margin-top:2px">${pct}%</div>`:'—'}</td>
+      <td style="font-size:12px;color:var(--textm)">${b.start||'—'}</td>
+      <td style="font-size:12px;color:var(--textm)">${b.finish||'—'}</td>
+      <td style="font-size:12.5px;font-weight:600;color:var(--lila)">${b.cost?'€'+parseFloat(b.cost).toFixed(2):'—'}</td>
+      <td style="font-size:14px">${b.fav?'❤':'—'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-g btn-sm" onclick="editBook('${b.id}')">Edit</button>
+        <button class="btn btn-d btn-sm" onclick="delBook('${b.id}')">✕</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* WISHLIST */
+/* WISHLIST — reads directly from books array (status === 'Wishlist') */
+function renderWishlist(){
+  const wishBooks=books.filter(b=>b.status==='Wishlist');
+  const est=wishBooks.reduce((s,b)=>s+(parseFloat(b.cost)||0),0);
+  document.getElementById('wish-stats').innerHTML=
+    '<div class="sblock ac"><div class="snum">'+wishBooks.length+'</div><div class="slbl">On Wishlist</div></div>'+
+    '<div class="sblock" style="background:var(--lilasf);border-color:var(--lila2)"><div class="snum" style="color:var(--lila)">'+getCurrency()+est.toFixed(2)+'</div><div class="slbl">Est. Cost</div></div>';
+  const g=document.getElementById('wish-grid');
+  if(!wishBooks.length){
+    g.innerHTML='<div class="empty"><div class="ei">\u2728</div><div class="et">Your wishlist is empty</div><p>Add a book with status \u201cWishlist\u201d and it will appear here automatically.</p></div>';
+    return;
+  }
+  const pillP={'\ud83d\udd25 Must Read':'r','\u23f3 Maybe Later':'p','\ud83d\udcad Someday':'re'};
+  g.innerHTML=wishBooks.map(function(b){
+    const pri=b.priority||'\ud83d\udcad Someday';
+    return '<div class="wcard">'+
+      (b.cover?'<div style="width:100%;height:120px;overflow:hidden;border-radius:var(--r);margin-bottom:12px"><img src="'+b.cover+'" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'"></div>':'')+
+      '<div class="wcard-title">'+b.title+'</div>'+
+      '<div class="wcard-author">'+b.author+'</div>'+
+      '<div class="wcard-meta">'+
+        '<span class="pill pill-'+(pillP[pri]||'d')+'">'+pri+'</span>'+
+        '<span class="pill" style="background:var(--linen);color:var(--textm)">'+b.genre+'</span>'+
+      '</div>'+
+      (b.cost?'<div class="wcard-price">'+getCurrency()+parseFloat(b.cost).toFixed(2)+'</div>':'')+
+      '<div style="display:flex;gap:7px;margin-top:10px;align-items:center;flex-wrap:wrap">'+
+        '<button class="btn btn-p btn-sm" style="flex:1" onclick="wishMarkPurchased(\''+b.id+'\')">\ud83d\uded2 Mark Purchased</button>'+
+        '<button class="btn btn-d btn-sm" title="Edit" onclick="editBook(\''+b.id+'\')">\u270f</button>'+
+        '<button class="btn btn-d btn-sm" onclick="wishDelete(\''+b.id+'\')">\u2715</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+function wishMarkPurchased(id){
+  const b=books.find(x=>x.id===id);
+  if(!b) return;
+  b.status='Purchased';
+  persist();renderWishlist();
+  toast('\ud83d\uded2 Marked as Purchased \u2014 check your Tracker!');
+}
+function wishDelete(id){
+  if(confirm('Remove this book?')){
+    books=books.filter(b=>b.id!==id);
+    persist();renderWishlist();toast('Removed');
+  }
+}
+
+/* BUDGET */
+function renderBudget(){
+  // Update year select options based on actual data
+  const yrSel_el = document.getElementById('bud-year-sel');
+  if(yrSel_el){
+    const dataYears = [...new Set(books.filter(b=>b.start).map(b=>new Date(b.start).getFullYear()))].sort();
+    const curVal = yrSel_el.value;
+    yrSel_el.innerHTML = '<option value="all">All Time</option>' + dataYears.map(y=>'<option value="'+y+'"'+(y==curVal?' selected':'')+'>'+y+'</option>').join('');
+  }
+  const yrSel=yrSel_el?.value||'all';
+  const filterDate=b=>{
+    if(yrSel==='all')return true;
+    if(!b.start)return false;
+    return new Date(b.start).getFullYear()===parseInt(yrSel);
+  };
+  const filteredBooks=books.filter(b=>b.cost&&filterDate(b));
+  const spent=filteredBooks.reduce((s,b)=>s+(parseFloat(b.cost)||0),0);
+  const wishEst=wlist.filter(w=>!w.bought).reduce((s,w)=>s+(parseFloat(w.price)||0),0);
+  const subsMonthly=subs.filter(s=>s.active).reduce((t,s)=>t+s.cost,0);
+  const cur=getCurrency();
+  const totalWithSubs = yrSel==='all' ? spent : spent + (subsMonthly*12);
+  document.getElementById('bud-stats').innerHTML=
+    '<div class="sblock ac" style="min-width:160px"><div class="snum" style="font-size:32px">'+cur+spent.toFixed(2)+'</div><div class="slbl">💸 Total Spent '+(yrSel==='all'?'All Time':yrSel)+'</div></div>'+
+    '<div class="sblock"><div class="snum">'+filteredBooks.length+'</div><div class="slbl">Books Tracked</div></div>'+
+    '<div class="sblock"><div class="snum">'+cur+(spent/Math.max(1,filteredBooks.length)).toFixed(2)+'</div><div class="slbl">Avg per Book</div></div>'+
+    '<div class="sblock"><div class="snum">'+cur+subsMonthly.toFixed(2)+'/mo</div><div class="slbl">Subscriptions</div></div>'+
+    '<div class="sblock" style="background:var(--accsf);border-color:var(--acc2)"><div class="snum" style="color:var(--acc)">'+cur+wishEst.toFixed(2)+'</div><div class="slbl">Wishlist Est.</div></div>';
+  const P=['#E8A4B0','#B8A0D4','#8AAEC8','#8BAF8A','#E8B89A','#C8A0B8','#A0B8C8','#D4B8A0','#A8B0D4','#E8C0A0'];
+  const gC=filteredBooks.reduce((a,b)=>{a[b.genre]=(a[b.genre]||0)+(parseFloat(b.cost)||0);return a},{});
+  mkChart('ch-bud-genre','doughnut',{labels:Object.keys(gC),datasets:[{data:Object.values(gC).map(v=>parseFloat(v.toFixed(2))),backgroundColor:P,borderWidth:2,borderColor:'#FFF9F4'}]},{leg:true,legpos:'right'});
+  const fC=filteredBooks.reduce((a,b)=>{a[b.format]=(a[b.format]||0)+(parseFloat(b.cost)||0);return a},{});
+  mkChart('ch-bud-format','pie',{labels:Object.keys(fC),datasets:[{data:Object.values(fC).map(v=>parseFloat(v.toFixed(2))),backgroundColor:P,borderWidth:2,borderColor:'#FFF9F4'}]},{leg:true,legpos:'right'});
+  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const subM=subsMonthly;
+  const monthly=MONTHS.map((_,i)=>filteredBooks.filter(b=>b.start&&new Date(b.start).getMonth()===i).reduce((s,b)=>s+(parseFloat(b.cost)||0),0));
+  mkChart('ch-bud-monthly','bar',{labels:MONTHS,datasets:[
+    {label:'Books €',data:monthly,backgroundColor:'#B8A0D4',borderRadius:5,borderSkipped:false},
+    {label:'Subs €',data:MONTHS.map(()=>parseFloat(subM.toFixed(2))),backgroundColor:'#F0C0A0',borderRadius:5,borderSkipped:false},
+  ]},{leg:true});
+  document.getElementById('bud-wish-total').textContent=getCurrency()+wishEst.toFixed(2);
+  const wgC=wlist.filter(w=>!w.bought&&w.price).reduce((a,w)=>{a[w.genre]=(a[w.genre]||0)+(parseFloat(w.price)||0);return a},{});
+  mkChart('ch-bud-wish','doughnut',{labels:Object.keys(wgC),datasets:[{data:Object.values(wgC),backgroundColor:P,borderWidth:2,borderColor:'#FFF9F4'}]},{leg:false});
+  const tl=filteredBooks.sort((a,b)=>b.start.localeCompare(a.start)).slice(0,14);
+  document.getElementById('bud-timeline').innerHTML=tl.length?tl.map(b=>
+    '<div class="bt-item"><div class="bt-date">'+b.start+'</div><div class="bt-title">'+b.title+'</div><div class="bt-amt">'+getCurrency()+parseFloat(b.cost).toFixed(2)+'</div></div>').join(''):'<div style="color:var(--textm);font-size:13px;font-style:italic;padding:12px 0">No spending data for this period.</div>';
+  renderSubs();
+}
+
+/* ADD BOOK PAGE */
+function renderAddPage(){
+  document.getElementById('ap-count').textContent=books.length;
+  document.getElementById('ap-whisper').textContent=WHISPERS[Math.floor(Math.random()*WHISPERS.length)];
+  // Populate genre dropdown from settings
+  const genres = setup.genres && setup.genres.length ? setup.genres : DEFAULT_GENRES_LIST;
+  const fg = document.getElementById('f-gen');
+  if(fg){
+    const cur = fg.value;
+    fg.innerHTML = genres.map(g=>'<option'+(g===cur?' selected':'')+'>'+g+'</option>').join('');
+  }
+  // Populate wishlist modal genre too
+  const wg = document.getElementById('w-gen');
+  if(wg){
+    const curW = wg.value;
+    wg.innerHTML = genres.map(g=>'<option'+(g===curW?' selected':'')+'>'+g+'</option>').join('');
+  }
+}
+function prevUpdate(){
+  const t=document.getElementById('f-tit').value||'Your book title';
+  const a=document.getElementById('f-aut').value||'Author name';
+  const c=document.getElementById('f-cov').value;
+  document.getElementById('ap-title').textContent=t;
+  document.getElementById('ap-author').textContent=a;
+  const pc=document.getElementById('ap-cover');
+  if(c){pc.innerHTML=`<img src="${c}" onerror="this.style.display='none'">`;}
+  else{pc.innerHTML='<span>📖</span>';}
+}
+function setStar(n){formStars=n;document.querySelectorAll('.sr').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.v)<=n));}
+function setSpice(n){formSpice=n;document.querySelectorAll('.spr').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.v)<=n));}
+function clearForm(){
+  document.getElementById('eid').value='';
+  document.getElementById('add-page-title').textContent='Add New Book';
+  ['f-cov','f-tit','f-aut','f-tot','f-sdt','f-fdt','f-ser','f-sum','f-rev','f-quo','f-cha','f-not'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['f-cur','f-cst','f-sno'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f-gen').value='Romance';
+  document.getElementById('f-fmt').value='Paperback';
+  document.getElementById('f-sta').value='Wishlist';
+  document.getElementById('f-fav').checked=false;
+  formStars=0;formSpice=0;
+  document.querySelectorAll('.sr,.spr').forEach(b=>b.classList.remove('on'));
+  prevUpdate();
+}
+function saveBook(){
+  const title=document.getElementById('f-tit').value.trim();
+  const author=document.getElementById('f-aut').value.trim();
+  if(!title){alert('Please enter a title.');return;}
+  const id=document.getElementById('eid').value;
+  const colorPool=SPINE_COLORS;
+  const bk={
+    id:id||'b'+Date.now(),title,author,
+    genre:document.getElementById('f-gen').value,
+    format:document.getElementById('f-fmt').value,
+    status:document.getElementById('f-sta').value,
+    cover:document.getElementById('f-cov').value.trim(),
+    total:parseInt(document.getElementById('f-tot').value)||0,
+    current:parseInt(document.getElementById('f-cur').value)||0,
+    start:document.getElementById('f-sdt').value,
+    finish:document.getElementById('f-fdt').value,
+    series:document.getElementById('f-ser').value.trim(),
+    sno:document.getElementById('f-sno').value,
+    stars:formStars,spice:formSpice,
+    summary:document.getElementById('f-sum').value.trim(),
+    review:document.getElementById('f-rev').value.trim(),
+    quote:document.getElementById('f-quo').value.trim(),
+    character:document.getElementById('f-cha').value.trim(),
+    notes:document.getElementById('f-not').value.trim(),
+    fav:document.getElementById('f-fav').checked,
+    cost:parseFloat(document.getElementById('f-cst').value)||0,
+    color:colorPool[Math.floor(Math.random()*colorPool.length)],
+  };
+  if(id){const i=books.findIndex(b=>b.id===id);if(i>-1)books[i]=bk;}
+  else books.unshift(bk);
+  persist();clearForm();
+  toast(id?'✏️ Book updated!':'📖 Book added to your library!');
+  document.getElementById('ap-count').textContent=books.length;
+}
+function editBook(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  go('addbook');
+  setTimeout(()=>{
+    document.getElementById('eid').value=b.id;
+    document.getElementById('add-page-title').textContent='Edit Book';
+    document.getElementById('f-cov').value=b.cover||'';
+    document.getElementById('f-tit').value=b.title;
+    document.getElementById('f-aut').value=b.author;
+    document.getElementById('f-gen').value=b.genre;
+    document.getElementById('f-fmt').value=b.format;
+    document.getElementById('f-sta').value=b.status;
+    document.getElementById('f-tot').value=b.total||'';
+    document.getElementById('f-cur').value=b.current||'';
+    document.getElementById('f-sdt').value=b.start||'';
+    document.getElementById('f-fdt').value=b.finish||'';
+    document.getElementById('f-ser').value=b.series||'';
+    document.getElementById('f-sno').value=b.sno||'';
+    document.getElementById('f-cst').value=b.cost||'';
+    document.getElementById('f-sum').value=b.summary||'';
+    document.getElementById('f-rev').value=b.review||'';
+    document.getElementById('f-quo').value=b.quote||'';
+    document.getElementById('f-cha').value=b.character||'';
+    document.getElementById('f-not').value=b.notes||'';
+    document.getElementById('f-fav').checked=b.fav||false;
+    formStars=b.stars||0;formSpice=b.spice||0;
+    document.querySelectorAll('.sr').forEach(btn=>btn.classList.toggle('on',parseInt(btn.dataset.v)<=formStars));
+    document.querySelectorAll('.spr').forEach(btn=>btn.classList.toggle('on',parseInt(btn.dataset.v)<=formSpice));
+    prevUpdate();
+  },50);
+}
+function delBook(id){
+  if(confirm('Delete this book?')){books=books.filter(b=>b.id!==id);persist();renderTracker();toast('🗑️ Book removed');}
+}
+function toggleFav(id){
+  const b=books.find(x=>x.id===id);if(b){b.fav=!b.fav;persist();renderGallery();toast(b.fav?'❤ Added to favourites':'Removed from favourites');}
+}
+
+/* DRAWER */
+function openDrawer(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  const pillC={'Finished':'f','Reading':'r','Wishlist':'w','Purchased':'pu'};
+  const stars=b.stars?'⭐'.repeat(b.stars):'Not rated yet';
+  const spice=b.spice?'🌶️'.repeat(b.spice):'None';
+  const pct=b.total?Math.round(b.current/b.total*100):0;
+  document.getElementById('drawer-in').innerHTML=`
+    <div class="d-cover">${b.cover?`<img src="${b.cover}" onerror="this.style.display='none'">`:`<div style="width:100%;height:100%;background:${b.color||'#B8A0D4'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;text-align:center;padding:8px;line-height:1.3">${b.title}</div>`}</div>
+    <div class="d-title">${b.title}</div>
+    <div class="d-author">${b.author}${b.series?` · ${b.series}${b.sno?' #'+b.sno:''}`:''}</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="pill pill-${pillC[b.status]||'d'}">${b.status}</span>
+      ${b.fav?'<span style="font-size:13px">❤ Favourite</span>':''}
+      <span style="font-size:13px">${stars}</span>
+      ${b.spice?`<span style="font-size:13px">${spice}</span>`:''}
+    </div>
+    ${b.total&&b.status==='Reading'?`<div class="prog"><div class="progf" style="width:${pct}%"></div></div><div style="font-size:11px;color:var(--textm);margin-bottom:14px">${pct}% · p.${b.current||0} of ${b.total}</div>`:''}
+    <div class="mg" style="margin-bottom:16px">
+      <div><div class="ml">Genre</div><div class="mv">${b.genre}</div></div>
+      <div><div class="ml">Format</div><div class="mv">${b.format}</div></div>
+      ${b.start?`<div><div class="ml">Started</div><div class="mv">${b.start}</div></div>`:''}
+      ${b.finish?`<div><div class="ml">Finished</div><div class="mv">${b.finish}</div></div>`:''}
+      ${b.cost?`<div><div class="ml">Cost</div><div class="mv">€${parseFloat(b.cost).toFixed(2)}</div></div>`:''}
+      ${b.total?`<div><div class="ml">Pages</div><div class="mv">${b.total}</div></div>`:''}
+    </div>
+    ${b.summary?`<div class="d-sec"><div class="d-lbl">Summary</div><div class="d-txt">${b.summary}</div></div>`:''}
+    ${b.review?`<div class="d-sec"><div class="d-lbl">My Review</div><div class="d-txt">${b.review}</div></div>`:''}
+    ${b.quote?`<div class="d-sec"><div class="d-lbl">Favourite Quote</div><div class="bq">${b.quote}</div></div>`:''}
+    ${b.character?`<div class="d-sec"><div class="d-lbl">Favourite Character</div><div class="d-txt">${b.character}</div></div>`:''}
+    ${b.notes?`<div class="d-sec"><div class="d-lbl">Notes</div><div class="d-txt">${b.notes}</div></div>`:''}
+    <div style="display:flex;gap:9px;margin-top:22px;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="editBook('${b.id}');closeDrawer()">Edit</button>
+      <button class="btn btn-o" onclick="closeDrawer()">Close</button>
+      <button class="btn btn-d" onclick="if(confirm('Delete?')){delBook('${b.id}');closeDrawer()}">Delete</button>
+    </div>
+  `;
+  document.getElementById('dov').classList.add('on');
+  document.getElementById('drawer').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  document.getElementById('dov').classList.remove('on');
+  document.getElementById('drawer').style.display='none';
+  document.body.style.overflow='';
+}
+
+/* WISH MODAL */
+function openAddWish(){
+  document.getElementById('weid').value='';
+  document.getElementById('wmod-title').textContent='Add to Wishlist';
+  ['w-tit','w-aut','w-cov'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('w-prc').value='';
+  // Populate genre from settings
+  const genres = setup.genres && setup.genres.length ? setup.genres : DEFAULT_GENRES_LIST;
+  const wg = document.getElementById('w-gen');
+  if(wg) wg.innerHTML = genres.map(g=>'<option>'+g+'</option>').join('');
+  document.getElementById('wmod-ov').style.display='flex';
+}
+function closeWish(){document.getElementById('wmod-ov').style.display='none';}
+function saveWish(){
+  const t=document.getElementById('w-tit').value.trim();
+  if(!t){alert('Enter a title');return;}
+  const genre=document.getElementById('w-gen').value;
+  const format=document.getElementById('w-fmt').value;
+  const cost=parseFloat(document.getElementById('w-prc').value)||0;
+  const priority=document.getElementById('w-pri').value;
+  const cover=document.getElementById('w-cov').value.trim();
+  const author=document.getElementById('w-aut').value.trim();
+  // Add directly to books with status Wishlist
+  books.unshift({
+    id:'b'+Date.now(), title:t, author:author,
+    genre:genre, format:format, status:'Wishlist',
+    cover:cover, total:0, current:0, start:'', finish:'',
+    stars:0, spice:0, fav:false, series:'', sno:'', summary:'',
+    review:'', quote:'', character:'', notes:'',
+    cost:cost, priority:priority,
+    color:SPINE_COLORS[Math.floor(Math.random()*SPINE_COLORS.length)]
+  });
+  persist();closeWish();renderWishlist();
+  toast('✨ Added to Wishlist & Tracker');
+}
+
+/* CHART HELPER */
+function mkChart(id,type,data,opts={}){
+  if(charts[id]){charts[id].destroy();}
+  const el=document.getElementById(id);if(!el)return;
+  charts[id]=new Chart(el,{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:opts.leg||false,position:opts.legpos||'bottom',labels:{font:{size:11},boxWidth:10}}},scales:(type==='bar'||type==='line')?{y:{beginAtZero:true,grid:{color:'rgba(44,31,20,.05)'},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:11}}}}:undefined}});
+}
+
+/* TOAST */
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.getElementById('toastwrap').appendChild(t);setTimeout(()=>t.remove(),3000);}
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',()=>{
+  // Migrate old localStorage: ensure genres are always present
+  if(!setup.genres || setup.genres.length===0){
+    setup.genres=[...DEFAULT_GENRES_LIST];
+    persist();
+  }
+  renderHome();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+document.getElementById('wmod-ov').addEventListener('click',e=>{if(e.target===document.getElementById('wmod-ov'))closeWish();});
+</script>
+</body>
+</html>
